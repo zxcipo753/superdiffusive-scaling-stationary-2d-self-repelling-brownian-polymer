@@ -1,0 +1,1680 @@
+\documentclass[11pt,twoside,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[textwidth=6.02in,textheight=9in,centering,headheight=14pt,headsep=19pt,footskip=28pt]{geometry}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={t\unichar{"221A}(log t) and t(log t)\string^(2/3) superdiffusion for the stationary two-dimensional self-repelling Brownian polymer and the lattice true self-avoiding walk},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Annealed variance growth at fixed coupling and a joint invariance principle},
+  pdfkeywords={self-repelling Brownian polymer, true self-avoiding walk, stationary increments, superdiffusion}
+}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\secname}[1]{Section~\ref{sec:#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\parindent}{1.4em}
+\setlength{\skip\footins}{15pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\makeatletter
+\newcommand{\ps@paper}{%
+  \def\@evenhead{\small\thepage\hfil\textsc{Peiwei Wu and Qian Peng}\hfil\phantom{\thepage}}%
+  \def\@oddhead{\small\phantom{\thepage}\hfil\textsc{Stationary planar self-repulsion}\hfil\thepage}%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\boldmath\@title\par}
+    \vspace{1.15em}
+    {\large\@author\par}
+    \vspace{0.55em}
+    {\normalsize\@date\par}
+  \end{center}\par}
+\makeatother
+\pagestyle{paper}
+
+\title{\(t\sqrt{\log t}\) and \(t(\log t)^{2/3}\) superdiffusion\\
+  for the stationary two-dimensional\\
+  self-repelling Brownian polymer\\
+  and the lattice true self-avoiding walk}
+\author{Peiwei Wu\qquad Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At fixed coupling in two dimensions, we prove that the stationary
+isotropic self-repelling Brownian polymer and a stationary lattice
+true self-avoiding walk with unbounded rates have coordinate variances
+of order \(t\sqrt{\log t}\), while the stationary anisotropic polymer
+has variance asymptotic to \(2\nu a\,t(\log t)^{2/3}\) in its forced
+coordinate.
+Here \(a=(3\pi m_0\gamma^2/(2\nu^2))^{2/3}\) in our spectral convention.
+For the anisotropic polymer we also prove joint convergence in continuous
+path space to independent Brownian coordinates with variance rates
+\(2\nu a\) and \(2\nu\) after separate rescalings.
+The variance bounds hold at every sufficiently large deterministic time.
+The proof pairs two insertions of Fourier variables by centering each
+at minus half the sum of the preceding frequencies. This cancels the
+singularity at zero total frequency and permits summation over all
+Gaussian degrees. All results are annealed under the specified stationary
+Gaussian initial laws.
+\end{abstract}
+
+\section{Stationary models and main results}\label{sec:results}
+
+The particle starts at the origin. The field seen from the particle
+is stationary, and \(\E\) averages over the initial field and the
+independent driving noise. We write \(f\asymp g\) when \(f/g\) stays
+between positive constants for all sufficiently large times or all
+sufficiently small positive Laplace parameters.
+
+For the two self-repelling Brownian polymers (SRBP) let
+\[
+ V(x)=\int_{\R^2} e^{ip\cdot x}\,\mu(dp),\qquad
+ \mu(dp)=m(p)\,d^2p,\qquad m(p)=m_0+O(|p|)\quad(p\to0).
+\]
+Assume \(m_0>0\) and \(m\) nonnegative, even and integrable with all
+polynomial moments. Fix \(\nu,\gamma>0\) and let \(B\) be standard
+planar Brownian motion. The noise variance rate is \(2\nu\).
+The coefficient of the initial force is \(\gamma\), so the
+self-interaction has strength \(\gamma^2\).
+
+\begin{theorem}[Isotropic polymer, I]\label{thm:I}
+Let \(F\) be the centered stationary Gaussian vector field with spectral
+covariance \(p_i p_j\,\mu(dp)/|p|^2\). The solution of
+\[
+ dX_t=\sqrt{2\nu}\,dB_t+
+ \left(\gamma F(X_t)-\gamma^2\int_0^t\nabla V(X_t-X_s)\,ds\right)dt
+\]
+satisfies \(\E[(X_t^i)^2]\asymp t\sqrt{\log t}\) for \(i=1,2\).
+\end{theorem}
+
+\begin{theorem}[Anisotropic polymer, N]\label{thm:N}
+Let \(F\) be a centered stationary scalar Gaussian field with covariance
+\(V\). For the polymer forced only in direction \(e_1\),
+\[
+ dX_t=\sqrt{2\nu}\,dB_t+
+ e_1\left(\gamma F(X_t)-\gamma^2\int_0^t\partial_1 V(X_t-X_s)\,ds\right)dt,
+\]
+one has \(\E[(X_t^1)^2]\asymp t(\log t)^{2/3}\) and
+\(\E[(X_t^2)^2]=2\nu t\).
+\end{theorem}
+
+\begin{theorem}[Lattice true self-avoiding walk, J]\label{thm:J}
+On \(\Z^2\) let \(h\) be the Gaussian free field modulo constants.
+Use a common Gaussian Fourier representation for its differences
+\(h(x)-h(y)\), with measure \(\mu(dp)=(2\pi)^{-2}\,d^2p\) on
+\([-\pi,\pi)^2\) and respective multipliers
+\[
+ \frac{e^{ip\cdot x}-e^{ip\cdot y}}{b(p)},\qquad
+ b(p)^2=4-2\cos p_1-2\cos p_2 .
+\]
+Write \(\ell_t(x)=\int_0^t\ind_{\{X_s=x\}}\,ds\). At time \(t\) jump
+from \(x\) to each nearest neighbor \(y\) at rate
+\[
+ 1+\big(h(x)+\ell_t(x)-h(y)-\ell_t(y)\big)_+ .
+\]
+Then \(\E[(X_t^i)^2]\asymp t\sqrt{\log t}\) for \(i=1,2\).
+\end{theorem}
+
+The first three theorems also give the Laplace orders for each enhanced
+coordinate \(i\). As \(\lambda\downarrow0\),
+\[
+ \int_0^\infty e^{-\lambda t}\E[(X_t^i)^2]\,dt
+ \asymp \lambda^{-2}\big(\log(1/\lambda)\big)^\beta,\qquad
+ \beta=\begin{cases}1/2&\text{in I and J},\\ 2/3&\text{in N}.\end{cases}
+\]
+Central reflection gives zero means. In the continuous models it acts
+by \(B\mapsto-B\) and \(F(x)\mapsto-F(-x)\), using evenness of \(m\)
+and oddness of \(\nabla V\). In J it reflects the field and the walk.
+The term \emph{isotropic} describes the interaction in I. The density
+\(m\) need not be radial.
+
+\begin{theorem}[Joint functional limit in N]\label{thm:joint}
+Under the assumptions of \thmref{N}, as \(T\to\infty\),
+\[
+   \E[(X_T^1)^2]\sim 2\nu a\,T(\log T)^{2/3},\qquad
+   a=\left(\frac{3\pi m_0\gamma^2}{2\nu^2}\right)^{2/3}.
+\]
+For every finite \(H>0\), in \(C([0,H],\R^2)\) with the uniform topology,
+\[
+ \left(\frac{X^1_{T\cdot}}{\sqrt{T}(\log T)^{1/3}},
+       \frac{X^2_{T\cdot}}{\sqrt T}\right)
+ \ \Longrightarrow\
+ \left(\sqrt{2\nu a}\,B^1,\sqrt{2\nu}\,B^2\right)
+\]
+with independent standard Brownian coordinates on the right.
+\end{theorem}
+
+The assumptions include smooth, rapidly decreasing positive definite
+radial mollifiers of mass one, for which \(m=(2\pi)^{-2}\widehat V\).
+An integrable first spatial moment gives the expansion at zero.
+Smoothness of \(V\) at zero gives the even spectral moments by applying
+centered differences in each coordinate and Fatou's lemma to
+\((2-2\cos(hp_i))^k/h^{2k}\). With this mass convention and
+\(\nu=\gamma=1\), the forced variance rate in \thmref{joint} is
+\(2(3/(8\pi))^{2/3}\).
+
+\subsection{Scope and relation to earlier work}
+
+Theorems~\ref{thm:I}--\ref{thm:joint} are self-contained annealed
+stationary results. In I and J the limiting variance coefficients
+and functional limits remain open here. Flat initial fields, zero-height lattice data,
+quenched limits conditional on the environment, and general universality
+across self-repelling models remain open. In particular, the lattice true self-avoiding
+walk (TSAW) in \thmref{J} has unit baseline rate and unit coefficient
+of the positive part.
+
+For \(\nu=\gamma=1\), Theorems~\ref{thm:I} and~\ref{thm:N}
+give the two stationary polymer orders predicted by Tóth and
+Valkó~\cite[Sections 1.2--1.4 and 4]{TV}. To compare bounds, put
+\(x=\log(1/\lambda)\) and
+\(R_\lambda=\lambda^2\int_0^\infty e^{-\lambda t}\E|X_t|^2\,dt\).
+Their Theorems~1 and~2 bound \(R_\lambda\) below by constant multiples
+of \(\log x\) in I and \(x^{1/2}\) in N, and above by a constant
+multiple of \(x\) in both cases. Our corresponding orders are
+\(x^{1/2}\) and \(x^{2/3}\). Cannizzaro and Giles~\cite{CG}
+prove a process limit with coupling decreasing with the observation
+scale. The coupling in \thmref{joint} is fixed throughout the limit.
+
+\subsection{The cancellation behind the proof}
+
+In Gaussian coordinates a new frequency can be much larger than the
+ones already present. These insertions give an integral over logarithmic
+scales. Iterating in order of increasing radii sums that integral.
+A second singularity occurs when the new frequency nearly cancels
+the previous sum. If a smaller prefix has sum \(q\) and the last
+two frequencies are \(y,p\), cancellation occurs at \(p=-q-y\). The center thus depends on the prefix. A numerator of order \(|q|\), however
+small compared with \(|y|\), can still give a logarithmic divergence
+as the total frequency tends to zero. For example, on the
+forced axis in N take \(q_1>0\), \(y_1>0\) and \(p_1=-q_1-y_1\).
+With the same frozen diffusivity at both points the unshifted
+factor proportional to \(1/y_1^2\) gives the sum
+\(p_1/y_1^2+y_1/p_1^2\), which is strictly negative. An
+arbitrarily large separation of \(|y|\) from \(|q|\) still
+leaves a nonzero coefficient.
+
+We center the last factor of a trial kernel at \(-q/2\). Its
+transformation under exchange of the last two frequencies then gives
+an exact zero on the singular set. In model N the construction also
+requires cutting out a narrow angular interval. The angular integral
+for the cost of adding a frequency is the negative derivative of the angular
+integral for removing it. Keeping this coefficient exact in the
+iteration will give the two different exponents. The proof uses
+a finite-degree Gaussian trial on each approximating space at
+fixed \(\lambda\). Its two parities give opposite sides of
+the resolvent estimate. For the path limit, one further fact is
+essential. The gradient energy in N has a summable tail after
+normalization, uniformly over time scales. We can therefore use
+all degrees in the equation and finitely many degrees at a time
+when estimating quadratic variation.
+
+Sections~\ref{sec:stationary} and~\ref{sec:fourier} construct the
+stationary dynamics and derive the two resolvent inequalities.
+Sections~\ref{sec:trial}--\ref{sec:resonance} estimate a common trial
+for all three models. In \secname{time} stationary increments turn
+the resolvent bounds into Theorems~\ref{thm:I}--\ref{thm:J}.
+Sections~\ref{sec:corrector}--\ref{sec:limit} use the smaller relative
+error in N to prove \thmref{joint}.
+
+\section{Stationarity and two resolvent inequalities}\label{sec:stationary}
+
+We work first in finite dimension to avoid assuming a core for the
+infinite-dimensional generator. In I and N put
+\(b(p)=|p|\). Initially work with an even finite atomic approximation
+of \(\mu\) avoiding zero. In J take the nonzero frequencies of a square torus of odd side \(n\), each with mass \(1/n^2\). In the
+continuous models one can partition expanding centered squares into
+pairs of opposite small cells, place their actual masses at opposite
+nonzero representatives and discard the exterior. Use mesh tending
+to zero. Denote these measures by \(\mu_n\). They have uniformly
+bounded moments of each fixed order and converge with these moments
+in the continuous cases. In J we sum the actual step vectors in \(\Z^2\) even when the
+environment is periodic.
+
+Use the real Hilbert space of multipliers \(f(-p)=\overline{f(p)}\)
+with inner product \(\int\overline f g\,d\mu_n\), and standard Gaussian
+\(w\) on this finite-dimensional space. Write \(W(f)=\langle w,f\rangle\).
+The translation \(T_x w=e^{-ip\cdot x}w\) acts on test multipliers
+by \(e^{ip\cdot x}\). Denote its action on observables by \(U_x\),
+and the infinitesimal translation in continuous models by \(D_i\).
+The field seen from the particle moves by translations of the state
+and a constant vector \(v\) per unit of time in that frame. In the
+table, each field entry means \(W\) applied to the indicated multiplier
+at the origin. Its value at \(x\) uses the additional factor \(e^{ip\cdot x}\).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Model & Field multiplier & Update \(v(p)\) & Drift multiplier \(j(p)\) \\
+\midrule
+I & \(-ip_i/b(p)\) for \(F_i\) & \(\gamma b(p)\) & \(-i\gamma p_1/b(p)\) \\
+N & \(1\) for \(F\) & \(i\gamma p_1\) & \(\gamma\) \\
+J & \(1/b(p)\) for \(h\) & \(b(p)\) & \(-i\sin(p_1)/b(p)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(j\) is the first Gaussian degree of the first-coordinate drift.
+We use the same letter for a linear observable and its multiplier.
+
+In the moving frame the state is
+\[
+ \eta_t=T_{X_t}w+\int_0^t T_{X_t-X_s}v\,ds .
+\]
+Pairing with the field multipliers gives exactly the stated
+interaction with \(V_n(x)=\int e^{ip\cdot x}\,d\mu_n(p)\) in I and N.
+In J the Fourier sum of the nonzero modes gives
+\(\ind_{\{0\}}-n^{-2}\) in the particle's frame. The constant
+disappears in differences, leaving the unit local-time update.
+The odd part of the drift is \((g_{e_1}-g_{-e_1})/2\) in the gap
+notation below.
+
+\subsection{Finite dynamics and adjoints}
+
+Write \(L=-S+A\), with \(S\) symmetric nonnegative and \(A\) skew.
+On polynomials in I and N one has
+\begin{equation}\label{eq:continuous}
+ -S=\nu\sum_i D_i^2,\qquad
+ A=\partial_v+\sum_i j_i D_i ,
+\end{equation}
+where \(j_i\) is the continuous drift and \(j_2=0\) in N.
+These formulas follow from translating by the Brownian motion and
+differentiating the drift and update. Translation preserves Gaussian
+measure, and \(\sum_iD_i j_i=W(v)\), cancelling the Gaussian
+divergence of the constant update. For an explicit justification of
+stationarity, remove the Brownian translation by transforming the
+state by \(T_{-\sqrt{2\nu}B_t}\). Conditional on the noise path the
+resulting ordinary differential equation is driven by time-dependent
+orthogonal conjugates of the vector field in \(A\). Its nonlinear
+translation part is tangent to spheres. The norm grows at most at
+rate \(\|v\|\), also for the inverse evolution. The derivative of the
+log Jacobian plus the derivative of the log Gaussian density along
+this flow is zero by the divergence computation. Thus every such
+flow preserves Gaussian measure. Reversing the evolution gives
+the adjoint dynamics with drift \(-A\) and reversed translation
+increments, which have the Brownian law. Equivalently this follows
+by composing exact drift flows and independent translation steps,
+then reversing the product. In the noise-removed coordinates this
+splitting converges by uniform continuity of the translation path
+and the ordinary differential equation on bounded balls.
+
+In J put \(g_e=W((1-e^{ip\cdot e})/b(p))\), \(\delta_e=U_e-I\)
+for unit steps \(e\). The forward rate is \(1+(g_e)_+\). Then
+\begin{equation}\label{eq:lattice}
+ -S=\sum_e(1+|g_e|/2)\delta_e,\qquad
+ A=\partial_v+\tfrac12\sum_e g_e\delta_e.
+\end{equation}
+In fact translating across an edge reverses the sign of its gap
+for the reversed edge, and \(\sum_e g_e=W(v)\).
+The adjoint process has update \(-v\) and rates \(1+(-g_e)_+\).
+For a fixed word and holding intervals, the map from initial to
+final state is an affine isometry. The change of \(\|w\|^2/2\)
+is \(\int W(v)\,ds\) along the state path, and the forward total
+rate exceeds the backward one by \(W(v)\). Consequently the
+forward density times the initial Gaussian density equals the
+reversed density times the final Gaussian density, since individual
+jump factors agree in reverse order. Both processes are nonexplosive
+by the norm bound on bounded times. This proves stationarity and \eqref{eq:lattice}.
+
+The forward and adjoint semigroups are strongly continuous contractions
+in Gaussian \(L^2\), by stationarity, path continuity at time zero
+almost surely, and bounded continuous approximation. The displayed
+generators act on polynomials in both directions by the ordinary
+It\^o or jump formula, since all terms have finite Gaussian moments.
+For clarity, the continuous second derivative term comes from the
+covariance \(2\nu I\,dt\) of the translation. Taylor expansion of
+a translation through order two on partitions gives \eqref{eq:continuous}, with
+summed third-order errors tending to zero in mean on bounded state
+balls. The norm bound and Gaussian tails allow removing that restriction.
+
+\subsection{A two-sided estimate from one polynomial}
+
+For \(\lambda>0\) and real \(f\in L^2\), let \(P_t\) be the forward semigroup and put
+\[
+ v_f=\int_0^\infty e^{-\lambda t}P_t f\,dt,\quad
+ F_\lambda(f)=\langle f,v_f\rangle,\quad
+ \mathcal D(u)=\langle u,(\lambda+S)u\rangle.
+\]
+Here \(v_f\) differs from the update vector \(v\).
+The difference quotient of \(P_t v_f\) at zero gives
+\((\lambda-L)v_f=f\). For a polynomial \(u\), positivity of
+\(\lambda\|z\|^2+t^{-1}\langle z,(I-P_t)z\rangle\) applied to
+\(z=v_f+c u\), and then \(t\downarrow0\), gives
+\begin{equation}\label{eq:mixed}
+ |\langle v_f,(\lambda+S)u\rangle|
+       \le \sqrt{F_\lambda(f)}\,\sqrt{\mathcal D(u)}.
+\end{equation}
+Indeed, the limiting quadratic in \(c\) is
+\[
+ F_\lambda(f)+2c\langle v_f,(\lambda+S)u\rangle+c^2\mathcal D(u).
+\]
+The cross term uses the forward generator on \(v_f\) and the adjoint
+on \(u\). Nonnegativity gives both \(F_\lambda(f)\ge0\) and the
+discriminant bound above.
+
+Let \(S_0\) be \(S\) in the continuous cases and \(-\sum_e\delta_e\)
+in J. Write \(\|\cdot\|_{-1}\) for the norm weighted by
+\((\lambda+S_0)^{-1}\), and \(\|\cdot\|_1\) for its dual.
+Then
+\begin{equation}\label{eq:comparison}
+ \|v_f\|_1^2\le F_\lambda(f).
+\end{equation}
+In I and N apply \eqref{eq:mixed} on finite polynomial degrees, which are
+invariant under \(S_0\), and exhaust Gaussian \(L^2\).
+In J the form dominates the unit-rate form, since the edge weight
+is unchanged under reversal. More explicitly, on each finite orbit
+of translations solve \((\lambda+S)u=g\) by the symmetric weighted
+graph matrix. It has inverse norm at most \(1/\lambda\), is
+measurable, and is consistent on orbits with repetitions by
+uniqueness. For bounded \(g\) this \(u\) is bounded by
+\(\|g\|_\infty/\lambda\) by the maximum principle. Approximation
+in \(L^2((1+\|w\|)^2d\pi)\), with \(\pi\) the Gaussian law, by
+polynomials extends \eqref{eq:mixed} to this \(u\), because the rates have at
+most linear growth and translations preserve the weight. Polynomials
+are dense there and in ordinary Gaussian \(L^2\) by expanding
+exponentials against an orthogonal function, using Gaussian tails
+and uniqueness of the Fourier transform. The matrix inverse is
+bounded in quadratic form by \((\lambda+S_0)^{-1}\), by maximizing
+\(2\langle g,z\rangle-\mathcal D(z)\) orbitwise. Averaging on
+orbits under the invariant Gaussian measure gives
+\(|\langle v_f,g\rangle|\le\sqrt{F_\lambda(f)}\|g\|_{-1}\),
+which proves \eqref{eq:comparison}.
+
+Take \(f=j\), and write \(u=u_o+u_e\) for odd and even parts under
+\(w\mapsto-w\). The operators \(S,S_0\) preserve parity, including the
+absolute gap in J, and \(A\) changes parity. By adjointness
+\[
+ \langle j,u\rangle
+    =\langle v_j,(\lambda+S)u\rangle+\langle v_j,Au\rangle .
+\]
+Use \(u_o\) for a lower bound and \(\langle j,u_e\rangle=0\)
+for an upper bound. Since \(Au_o\) and \(j+Au_e\) have opposite
+parities, \eqref{eq:mixed}--\eqref{eq:comparison} give, with
+\(K=\sqrt{\mathcal D(u)}+\|j+Au\|_{-1}\),
+\begin{equation}\label{eq:parity}
+ |\langle j,u\rangle|\le K\sqrt{F_\lambda(j)},\qquad
+ \sqrt{F_\lambda(j)}\le K.
+\end{equation}
+Indeed, writing \(F=F_\lambda(j)\), the odd part gives
+\[
+ |\langle j,u\rangle|
+ \le \sqrt F\big(\sqrt{\mathcal D(u_o)}+\|Au_o\|_{-1}\big)
+ \le \sqrt F K .
+\]
+For the even part we add the zero pairing to \(F\), which gives
+\[
+ \begin{aligned}
+ F&=\langle v_j,j+Au_e\rangle+\langle v_j,(\lambda+S)u_e\rangle\\
+  &\le \sqrt F\big(\|j+Au_e\|_{-1}+\sqrt{\mathcal D(u_e)}\big)
+   \le\sqrt F K .
+ \end{aligned}
+\]
+Both last inequalities use orthogonality of the two parities.
+A single polynomial therefore suffices. We estimate
+\(j+Au\) in the negative norm, without requiring a small relative
+error in the full resolvent equation.
+
+\section{Gaussian Fourier coordinates and infinite volume}\label{sec:fourier}
+
+Use symmetric Gaussian kernels normalized to have squared norm
+\(\sum_{n\ge0}(n!)^{-1}\int |u_n|^2\,d\mu^{\otimes n}\).
+In this paragraph use the atomic measure in finite dimension.
+The normalization follows by expanding
+\(\exp(W(h)-\|h\|^2/2)\) and pairing two such exponentials,
+which gives \(\exp(\langle h,g\rangle)\). Polarization gives
+the symmetric kernels with the \(n\)-th Wick polynomial multiplied
+by \(1/n!\). Multiplication by \(W(h)\) adds a variable, summing
+over all its possible positions, plus the adjoint contraction,
+as follows by differentiating the exponential in direction \(h\).
+Translation multiplies the kernel by \(e^{iP\cdot x}\), where
+\(P\) is the sum of its variables. In particular \(S_0\) has
+multiplier \(\nu b(P)^2\) in I and N and \(b(P)^2\) in J.
+The skew operator in \eqref{eq:continuous}--\eqref{eq:lattice} is \(A=A_+-A_+^*\). Its degree
+raising part inserts \(p\) into a list of total \(q\) with coefficient
+\begin{equation}\label{eq:insertion}
+ a(p,q)=
+ \begin{cases}
+ \gamma\,p\cdot q/|p| &\mathrm{I},\\
+ i\gamma q_1          &\mathrm{N},\\
+ [b(p+q)^2-b(p)^2-b(q)^2]/(2b(p)) &\mathrm{J}.
+ \end{cases}
+\end{equation}
+Indeed the constant derivative lowers degree, while the translation
+part preserves it before multiplication. In J sum
+\((1-e^{ip\cdot e})(e^{iq\cdot e}-1)/(2b(p))\) over the four
+steps. Skewness determines the lowering part uniquely.
+For a list \(S\) with total \(q\), the adjoint inserts one
+integration variable \(p\) into the argument of its input and
+integrates against \(\overline{a(p,q)}\,d\mu(p)\).
+More explicitly, for a list \(T\) of total \(P\),
+\[
+ \begin{aligned}
+ (A_+u)(T)&=\sum_{p\in T}a(p,P-p)\,u(T\setminus p),\\
+ (A_+^*u)(S)&=\int\overline{a(p,q)}\,u(S,p)\,d\mu(p).
+ \end{aligned}
+\]
+The sum counts positions, including repeated modes on a grid.
+The \(n+1\) positions cancel the factorial ratio in the adjoint.
+The update sign can also be read from
+\(a(-p,q+p)+\overline{v(p)}=-\overline{a(p,q)}\).
+In particular there is no creation from the empty list.
+
+We shall use kernels supported on lists with successive radii,
+in increasing order, separated by a factor of at least 60.
+For these kernels, uniformly in the atomic approximation,
+\begin{equation}\label{eq:conductance}
+                   \mathcal D(u)\le C\|u\|_1^2.
+\end{equation}
+Only J needs proof. For a fixed \(e\), split the multiplier of
+\(g_e\) over dyadic radial bands. Its Gaussian norms on the
+bands have bounded sum since the multiplier is bounded and a
+band of outer radius \(r\) has mass \(O(r^2)\) uniformly on the
+frequency grids (empty below the first nonzero radius). In any
+band there is at most one variable of the kernel of \(\delta_e u\).
+Multiplication by that band's Gaussian variable of norm \(c\)
+therefore has norm at most \(3c\) on these inputs. For creation
+there are at most two nonzero choices of inserted position in the
+output, giving a squared bound \(2c^2\) by Cauchy--Schwarz and
+the factorials. For contraction the squared bound is \(c^2\)
+by integrating the band variable first and using the at-most-one
+condition. Sum the norms over bands and use Cauchy--Schwarz to
+bound \(\E[|g_e|\,|\delta_e u|^2]\). This proves \eqref{eq:conductance} by the symmetric
+edge form. No upper ellipticity bound on the actual rates is used.
+
+\subsection{Convergence of the kernel integrals}
+
+For fixed \(\lambda>0\) our trial kernels will have finite degree,
+bounded support away from frequency zero, and will be bounded
+and continuous except on null sets for the limiting product measures.
+Use the same symmetric formulas on the atomic grids, setting the
+kernels to zero on ties. In \eqref{eq:parity} use \eqref{eq:conductance} first. The resulting
+quantities \(\|u\|_1,\ \|j+Au\|_{-1},\ \langle j,u\rangle\)
+pass to their non-atomic integrals. Indeed after expanding the
+squares these are finite product integrals, including two independent
+integration variables for a squared contraction. The inverse
+denominator is bounded by \(1/\lambda\). The multipliers for \(j\)
+are bounded, and in a creation term the old list is bounded on the
+trial support and \(|a(p,q)|\le C|q|\) also for large inserted \(p\).
+For J this last estimate follows from the four-step formula.
+Grid representatives converge almost everywhere under cell
+integration, including on the periodic square. Dominated convergence
+applies. This passage precedes any limit in \(\lambda\).
+
+\subsection{Coupling the stationary processes}
+
+Couple the Gaussian
+initial fields by using the same isonormal variable on the limiting
+measure, replacing a multiplier by its values at the cell
+representatives and zero outside the approximating cells. On the
+torus use equal area cells and discard the cell at zero.
+In I and N the fields and their first derivatives converge uniformly
+in probability on compacts. For instance all pointwise derivative
+errors through order three tend to zero in mean square by the
+spectral moments. On a unit square the supremum of a smooth function
+is bounded by the sum of the integrals of its absolute value and
+those of its two first partials and its mixed partial, by two
+applications of the one-dimensional fundamental theorem of calculus
+and averaging. This gives the asserted convergence and constructs
+a smooth version by applying the same argument to higher orders.
+The unit-square suprema have uniformly bounded fourth moments by
+the same estimate. Summing over squares against \((1+|x|)^{-4}\)
+gives a tight random bound on linear growth. The interaction and
+its first spatial derivatives converge uniformly on compacts and
+are uniformly bounded by the spectral moments. Given a Brownian
+path, local existence and uniqueness follow by iteration of the
+integral equation on bounded sets, since the drift there is Lipschitz
+in the previous path in supremum norm on bounded time intervals.
+The linear growth bound and Gronwall's inequality prevent explosion.
+The same inequality up to exit from a large ball, with the common
+noise, proves convergence in probability on each bounded interval.
+
+In J the initial nearest-neighbor gaps converge on finite sets
+by the multiplier bound. Gaussian fourth moments and the same
+summation give a tight linear growth bound on all lifted gaps.
+Up to a deterministic time \(t\) the rates after \(k\) jumps are
+then bounded by a random initial-field constant times \(1+t+k\).
+This prevents explosion and bounds the probability of leaving large
+balls uniformly, by the first moment inequality for the stopped
+jump count on truncating that constant. Couple on each ball using
+common exponential thresholds for integrated total rates and
+uniform marks. Every finite list converges almost surely along
+subsequences with converging initial gaps, by continuity of the
+strictly increasing integrated hazards and absence of mark ties.
+The periodic occupation agrees with the lifted occupation on such
+a ball for sufficiently large sides. At deterministic times there
+are almost surely no jumps, giving convergence there.
+
+These arguments pass stationarity of the environment observables
+and stationary increments of the displacement to the stated models.
+For \(j\) the covariance at any fixed time converges by uniform
+fourth moments from stationarity. It is bounded uniformly in time
+by the initial second moment. Thus \(F_\lambda(j)\) in \eqref{eq:parity}
+passes to \(\int_0^\infty e^{-\lambda t}\E[j_0j_t]\,dt\).
+We use the non-atomic measures for the kernel estimates below.
+The finite dynamics will enter again in \secname{paths}.
+
+\section{A trial kernel with exact cancellation}\label{sec:trial}
+
+For non-atomic integrals, sort each list by increasing Euclidean
+radius. Ties have measure zero. The squared norm is now the integral
+of the squared kernel over sorted lists, summed over lengths. When one sums over choices
+of a deleted variable, integration is equivalently over a sorted
+remaining list and one unrestricted variable, with no length factor.
+
+Write \(\kappa=\gamma\) in I and N and \(\kappa=1\) in J. Set
+\[
+ \begin{array}{@{}cccc@{}}
+ \toprule \text{Model}&Q(q)&\alpha&c\\ \midrule
+ \mathrm{I,J}& |q|^2 &1&\pi\kappa^2 m_0\\
+ \mathrm{N}&q_1^2 &1/2&2\pi\kappa^2 m_0\\ \bottomrule
+ \end{array}
+\]
+with \(m_0=(2\pi)^{-2}\) in J. Choose \(0<R<1/64\) so
+\(m_0/2\le m(p)\le m_0(1+C|p|)\) on \(|p|\le 4R\), also
+\(|m(p)-m_0|\le C|p|\) there. Define
+\begin{equation}\label{eq:scale}
+ d(r)=\left(1+(1+\alpha)c\log_+(R/r)\right)^{1/(1+\alpha)},
+ \qquad H(p)=|p|^2+(d(|p|)-1)Q(p).
+\end{equation}
+Here \(\log_+ x=\max(0,\log x)\). For \(r<R\), \(-r d'(r)=c d(r)^{-\alpha}\). In particular
+\begin{equation}\label{eq:integral}
+ \int_k^R c\,d(r)^{-\alpha}\frac{dr}{r}=d(k)-1
+                 \quad(0<k<R).
+\end{equation}
+The same formula holds with an empty integral when \(k\ge R\).
+On comparable radii \(d\) is comparable, with difference at most
+\(c|\log(r/s)|\). Constants below may depend on the fixed model,
+never on \(\lambda\) or the number of frequencies.
+
+Take \(\varepsilon=\sqrt\lambda<R/8,\ D_*=d(\varepsilon)\).
+Let \(\chi\) be zero up to one, linear to one at two, and one
+thereafter. Set the constant component of \(u\) to zero and put
+\begin{equation}\label{eq:first}
+ u(p)=\frac{j(p)}{H(p)}
+           \chi(|p|/\varepsilon)\chi(R/|p|).
+\end{equation}
+For a nonempty sorted prefix \(S\) of largest radius \(k\) and sum
+\(q\), write \(F_S(y)=u(S,y)\) for extension at the large end.
+Put \(z=y+q/2,\ t=|z|\), and use the common cutoff
+\[
+ L_k(t)=\chi\!\left(\frac{t}{64 k\,d(t)^{12}}\right)\chi(R/t).
+\]
+With zero values at undefined arguments, define
+\begin{equation}\label{eq:extension}
+ F_S(y)=u(S)L_k(t)
+ \begin{cases}
+ \displaystyle\frac{\kappa b(y)}{t}\,
+           \frac{\widehat z\cdot q}{H(z)}
+                    &\mathrm{I,J},\\[6pt]
+ \displaystyle\frac{i\kappa q_1}{H(z)}
+      \frac{y_1}{z_1}\chi\!\left(\frac{|z_1|d(t)^4}{t}\right)
+                    &\mathrm{N}.
+ \end{cases}
+\end{equation}
+Here \(\widehat z=z/|z|\). For the empty prefix use \(F_\varnothing=u_1\)
+from \eqref{eq:first}. For nonempty prefixes \eqref{eq:extension} vanishes unless \(|y|>60k\)
+whenever \(u(S)\ne0\). Indeed the separation inductively gives
+\(|q|\le(60/59)k\), so \(t\ge64k\) suffices. The total of such a
+list has length between \(0.98k\) and \(1.02k\), with \(k\)
+its \emph{last} radius. The same geometric sum gives these bounds for every nonempty sublist, using its own largest radius. All radii lie between \(\varepsilon\) and \(2R\),
+so the largest possible degree is bounded by
+\[
+ N_\varepsilon=1+\left\lfloor\frac{\log(2R/\varepsilon)}{\log 60}\right\rfloor .
+\]
+This bound diverges as \(\varepsilon\downarrow0\). In the equation
+we retain every degree of \(u\) and the creation into degree
+\(N_\varepsilon+1\).
+These formulas respect conjugacy on simultaneous negation and
+extend symmetrically by sorting. No periodic wrap occurs among
+the small frequencies under consideration.
+
+The key symmetry uses \(p=-q-y\). With \(q=0\) for the empty
+prefix, on the region where both variables are eligible as last
+variables one has
+\begin{equation}\label{eq:exchange}
+ \begin{array}{ll}
+ b(p)F_S(y)+b(y)F_S(p)=0 &\mathrm{I,J},\\
+ p_1 F_S(y)+y_1 F_S(p)=0 &\mathrm{N}.
+ \end{array}
+\end{equation}
+For \eqref{eq:first} this follows from oddness in I and J and evenness in N.
+For \eqref{eq:extension}, \(p+q/2=-z\), so after taking out the factors \(b(y)\)
+or \(y_1\) the remaining function is odd in \(z\). This argument
+also covers the zero set of the angular cutoff without division
+by either exterior coordinate. By \eqref{eq:insertion} these are precisely the
+cancellations needed in \(A_+u\) at total frequency zero.
+
+We will prove
+\begin{equation}\label{eq:target}
+ \langle j,u\rangle\gtrsim D_*,\qquad
+ \|u\|_1^2+\|j+Au\|_{-1}^2\lesssim D_* .
+\end{equation}
+These estimates permit bounded errors at high frequencies. In
+particular the unit coefficient of \(|p|^2\) in \eqref{eq:scale} is a choice
+for the trial kernel for every fixed \(\nu>0\).
+
+\section{One insertion and the sum over degrees}\label{sec:degrees}
+
+For a unit vector \(\omega\) use ordinary angular measure of
+total mass \(2\pi\). Write \(h_d(\omega)=1+(d-1)Q(\omega)\),
+and
+\[
+ a_0(\omega,q)=
+   \begin{cases}\kappa\,\omega\cdot q&\mathrm{I,J},\\
+                 i\kappa q_1&\mathrm{N}.\end{cases}
+\]
+The following angular integrals determine the coefficients.
+\begin{equation}\label{eq:angular}
+ \begin{split}
+ m_0\int\frac{|a_0(\omega,q)|^2}{h_d(\omega)}\,d\omega
+       &= c\,d^{-\alpha} Q(q),\\
+ m_0\int\frac{Q(\omega)|a_0(\omega,q)|^2}{h_d(\omega)^2}\,d\omega
+       &=\alpha c\,d^{-1-\alpha}Q(q).
+ \end{split}
+\end{equation}
+In I and J use \(\int(\omega\cdot q)^2d\omega=\pi|q|^2\).
+In N the first integral uses
+\(\int (1+(d-1)\omega_1^2)^{-1}d\omega=2\pi/\sqrt d\)
+by the tangent substitution on quadrants. Differentiate with
+respect to \(d\) to obtain the second line. Also
+\(\int h_d^{-2}d\omega=\pi(d+1)d^{-3/2}\le 2\pi d^{-1/2}\) in N.
+
+\subsection{Bounds for the shifted kernel}
+
+Let \(r=|y|\) and \(d=d(r)\). For nonempty \(S\) write
+\(W(S)=Q(q)|u(S)|^2\), and set \(W(\varnothing)=1\).
+If \(u(S)=0\) all its extensions vanish. For a nonempty prefix,
+on the support in \eqref{eq:extension},
+\begin{equation}\label{eq:expansion}
+\begin{gathered}
+ F_S(y)=\frac{u(S)L_k(t)\Psi}{r^2 h_d(\widehat y)}
+        \big(a_0(\widehat y,q)+E\big),\\
+ k/r\le C d^{-12},\qquad |E|\le C\sqrt{Q(q)}\big(r+d^4 k/r\big).
+ \end{gathered}
+\end{equation}
+Here \(\Psi=1\) in I and J and is the last angular cutoff in N.
+The representation with zero prefactor is also used where the
+cutoffs vanish. To check it, \(|t-r|\le |q|/2\le k\) and
+\(|\widehat z-\widehat y|\le Ck/r\). The radial cutoff and
+comparability give the first estimate. The ratio \(b(y)/t\)
+differs from one by \(O(r^2+k/r)\) in J and \(O(k/r)\) in I.
+On the angular support in N,
+\(|y_1/z_1-1|\le C d^4 k/r\). The change in \(H\) is at most
+\(C d r k\), and \(H(z)\ge t^2\). These bounds prove \eqref{eq:expansion}.
+When \(Q(q)=0\) in N both sides vanish.
+
+We will use two further estimates for later cancellation. On
+shells of radius \(r\), including the cutoff transition regions,
+\begin{equation}\label{eq:derivative}
+ |F_S(y)|\le C\sqrt{W(S)}/r^2,\qquad
+ |\nabla_y F_S(y)|\le C d(r)^6\sqrt{W(S)}/r^3 .
+\end{equation}
+The second bound is almost everywhere, with local Lipschitz
+continuity away from zero when \(y\) is larger than the prefix.
+They hold also for the empty prefix. Indeed the radial cutoffs
+have derivative bounded by \(C/r\) on their transitions, using
+\(|td'(t)|\le c\). On the angular support the ratio in \eqref{eq:extension} is
+bounded and has derivative \(O(d^4/r)\). The angular cutoff has
+the same derivative bound, and \(\nabla(1/H)\) costs at most
+\(Cd/r^3\). Indeed
+\(\lvert\nabla_y(y_1/z_1)\rvert\le Ckd^8/r^2\le Cd^4/r\),
+using \(k/r\le Cd^{-12}\). Formula \eqref{eq:first} obeys these bounds even at the lower
+cutoff. The bounds extend across cutoff boundaries by continuity.
+Here and below an estimate on comparable shells can use one common
+\(d(r)\), at the expense of a fixed constant.
+
+\subsection{Ordered integration}
+
+The integral of \(W(S,y)=Q(q+y)|F_S(y)|^2\) in a shell \(dr\),
+with measure \(d\mu(y)\), is bounded above by
+\begin{equation}\label{eq:shell}
+ W(S) K(r)\,dr,\qquad
+ K(r)=\frac{\alpha c\,d(r)^{-1-\alpha}
+             +C(r+d(r)^{-8})}{r},\qquad
+ \varepsilon\le r\le 2R .
+\end{equation}
+For the empty prefix the same bound holds with a fixed multiplicative
+constant. To verify the coefficient for nonempty \(S\), replace
+\(Q(q+y)/r^2\) by \(Q(\widehat y)+O(k/r)\) in the integral
+of the square in \eqref{eq:expansion}. Since \(h_d\ge1\), the errors, after
+extracting \(W(S)dr/r\), are at most \(C(r+d^{-8})\).
+Bound the cutoffs by one, use \(m(y)=m_0+O(r)\), and apply the
+second line of \eqref{eq:angular} to the main term. At the first variable
+\(j(p)=-i a_0(\widehat p,e_1)\) in I and N, with an \(O(r^2)\)
+error in J. In N the shell integral with the
+larger weight \(|q+y|^2\) in place of \(Q(q+y)\) is also at most
+\begin{equation}\label{eq:terminal}
+                 C W(S)d(r)^{-1/2}\,dr/r ,
+\end{equation}
+by \eqref{eq:expansion} and the bound on \(\int h_d^{-2}\). This includes the
+first variable.
+
+In formulas below write
+\[
+ \mathcal I_S f(S)=\sum_{n\ge1}\int_{|p_1|<\cdots<|p_n|}
+       f(p_1,\ldots,p_n)\prod_{i=1}^n d\mu(p_i).
+\]
+From \eqref{eq:shell}, for nonnegative \(g\),
+\begin{equation}\label{eq:iteration}
+ \mathcal I_S W(S)g(k)
+ \le C\int_\varepsilon^{2R} g(r)K(r)
+                 \exp\left(\int_\varepsilon^r K(s)ds\right)dr .
+\end{equation}
+Indeed, after the one-step estimate, we can drop the separation
+restrictions and retain only the ordering. The contribution at length
+\(n\) to the last shell is then bounded by
+\[
+ C g(r)K(r)\frac{\big(\int_\varepsilon^r K(s)\,ds\big)^{n-1}}{(n-1)!}\,dr .
+\]
+Only the first variable requires a fixed multiplicative allowance. By \eqref{eq:scale} the exponential is at most
+\(C(D_*/d(r))^\alpha\). The leading term integrates exactly to
+\(\alpha\log(D_*/d(r))\) through \(R\). Both errors have bounded
+integrals, since for \(v=d(r)\) below \(R\) one has
+\(dr/r=-v^\alpha\,dv/c\). In particular
+\(\int_0^R d(r)^{-s}\,dr/r<\infty\) exactly for \(s>1+\alpha\).
+It follows, writing \(\ell(d)=1+\log d\), that
+\begin{equation}\label{eq:sum}
+ \begin{split}
+ \mathcal I_S W(S)\ell(d(k))^2&\le C D_*^\alpha,\\
+ \mathcal I_S W(S)d(k)&\le C D_* \qquad\text{in N}.
+ \end{split}
+\end{equation}
+After extracting \(D_*^\alpha\), the two principal integrals are
+bounded, respectively, by
+\[
+ C\int_1^\infty\ell(v)^2 v^{-1-\alpha}\,dv<\infty,\qquad
+ C\int_1^{D_*}v^{-1/2}\,dv\le 2C D_*^{1/2}\quad\text{in N}.
+\] The extra factor \(r\) in \eqref{eq:shell} is integrable
+even against arbitrary fixed powers of \(d(r)\).
+
+On every supported list \(\lambda+b(q)^2\asymp k^2\).
+Thus \eqref{eq:sum} gives \(\|u\|_1^2\le C D_*\) directly in I and J.
+In N integrate out the final variable by \eqref{eq:terminal}, obtaining at most
+\(CW(S)d(k)\) for each nonempty parent by \eqref{eq:integral}, and \(CD_*\)
+at the first level. Apply \eqref{eq:sum}. Finally \eqref{eq:first} gives
+\begin{equation}\label{eq:pairing}
+ \langle j,u\rangle
+    \ge c_1\int_{2\varepsilon}^{R/2}d(r)^{-\alpha}\frac{dr}{r}
+    \ge c_2 D_*
+\end{equation}
+for sufficiently small \(\lambda\), by the first angular integral,
+the lower bound on \(m\) and \(|\sin p_1|\ge |p_1|/2\) on the
+small disk. The constants \(c_1,c_2>0\) are independent of \(\lambda\).
+
+\section{The ordered part of the skew operator}\label{sec:ordered}
+
+Write \(A_+=B+C_+\), where \(B\) inserts a variable of radius
+\(r>16k\) into a nonempty list of maximum radius \(k\).
+Creation from the empty list is zero. The remaining insertions
+are in \(C_+\). Write \(\mathcal H u(S)=H(q)u(S)\) for nonempty
+lists and zero on the vacuum. We prove
+\begin{equation}\label{eq:ordered}
+ \|j+Bu-\mathcal H u\|_{-1}^2+
+ \|\mathcal H u-B^*u\|_{-1}^2\le C D_* .
+\end{equation}
+
+\subsection{Cutoff errors}
+For a supported prefix \(S\) and \(16k<r\le R/4\), the region with
+\(r\le C_0 k d(r)^{12}\) has logarithmic length at most
+\(C \ell(d(k))\), by monotonicity of \(d\). Take \(C_0\) sufficiently
+large, depending only on \(c\), so above this region \(L_k(t)=1\).
+This is possible since \(r-k\le t\le r+k\), \(t<R/2\), and
+\(d(t)/d(r)\) is bounded. Above that region, in N the angular
+cutoff equals one except on a set of angular length \(O(d(r)^{-4})\).
+Indeed its failure implies \(|y_1|/r\le C d(r)^{-4}+C k/r\).
+The integral of \(d^{-4}dr/r\) through \(R\) is bounded by \eqref{eq:scale}.
+On all shells \(16k<r\le 2R\), \(|q+y|\asymp r\),
+\begin{equation}\label{eq:symbol}
+ a(y,q)=a_0(\widehat y,q)+O(r^2\sqrt{Q(q)}),\qquad
+ |H(q+y)-H(y)|\le C d(r) r k.
+\end{equation}
+Only J needs an error for the first formula. Use
+\(b(p)^2=|p|^2+E(p)\), where the Hessian of \(E\) is \(O(|p|^2)\),
+in the mixed difference in \eqref{eq:insertion}. The error in the numerator is
+\(O(r^3|q|)\), and \(b(y)/r=1+O(r^2)\).
+
+\subsection{Creation and contraction}
+
+For the first term of \eqref{eq:ordered}, at length one the defect is the
+source times one minus the cutoffs. Its negative norm is bounded,
+by integrating \(r/(\lambda+r^2)\) up to \(2\varepsilon\) and
+using the finite measure outside \(R/2\). At greater lengths a
+nonzero term has a unique last variable \(y\) with \(r>16k\).
+Outside \(r\le R/4\) the creation cost is bounded by \(CW(S)\)
+after integration in \(y\). Indeed \(b(q+y)\gtrsim r\) there
+for \(r>16k\), including on the periodic square by the triangle
+inequality for distance to \(2\pi\Z^2\), and \(\mu\)
+is finite. The trial term on \(r>R/4\) is confined to \(r\le2R\)
+and has the same bound by \eqref{eq:derivative}.
+
+For \(16k<r\le R/4\), the difference
+\(a(y,q)u(S)-H(q+y)F_S(y)\) is bounded by \(C\sqrt{W(S)}\)
+everywhere. When the trial term is present \eqref{eq:expansion} ensures
+\(H(q+y)/H(y)\le C\). Outside the exceptional radial and
+angular regions it is at most
+\begin{equation}\label{eq:creation}
+             C\sqrt{W(S)}\,(r+d(r)^{-8})
+\end{equation}
+by \eqref{eq:expansion} and \eqref{eq:symbol}. Squaring and using the inverse weight
+\(O(r^{-2})\) costs \(CW(S)\ell(d(k))\) after the \(y\)-integration.
+Use \eqref{eq:sum}.
+
+For the second term in \eqref{eq:ordered} we have
+\[
+ B^*u(S)=\int_{|y|>16k}\overline{a(y,q)} F_S(y)\,d\mu(y).
+\]
+This vanishes off the prefix support. Replacing its integrand
+by \(u(S)|a_0(\widehat y,q)|^2/H(y)\) with density \(m_0\) on
+\(k<r<R\) gives precisely
+\((d(k)-1)Q(q)u(S)\) by \eqref{eq:angular} and \eqref{eq:integral}.
+The absolute error is at most
+\begin{equation}\label{eq:lowering}
+                 C Q(q)|u(S)|\,\ell(d(k)).
+\end{equation}
+Indeed the missing interval from \(k\) to \(16k\) costs bounded
+logarithmic length, as does the upper transition between \(R/4\)
+and \(2R\). On the other exceptional sets each density times
+integrand is bounded by \(C Q(q)|u(S)|/r^2\). Off them the same
+bound gains the factor \(r+d(r)^{-8}\) by \eqref{eq:expansion}, \eqref{eq:symbol} and the
+density expansion. This factor is integrable in \(dr/r\).
+Replacing \(d(k)\) by \(d(|q|)\) in the main term costs at most
+the same error since \(|q|/k\) lies in \([0.98,1.02]\).
+The remaining bare term \(|q|^2u(S)\) of \(\mathcal H u\) is
+controlled in negative norm by the positive norm of \(u\).
+For \eqref{eq:lowering} use \(Q(q)^2/|q|^2\le Q(q)\) and \eqref{eq:sum}.
+This proves \eqref{eq:ordered}.
+
+\section{Insertions near zero total frequency}\label{sec:resonance}
+
+We show
+\begin{equation}\label{eq:unordered}
+             \|C_+u\|_{-1}^2+\|C_+^*u\|_{-1}^2\le C D_* .
+\end{equation}
+We include the multiplicity and the near-zero estimates separately.
+A bound with a factor equal to the degree at every insertion would
+not suffice for \eqref{eq:iteration}.
+
+\subsection{Away from cancellation}
+
+For an output list \(T\) of maximum radius \(K\), call it regular
+here if deleting one variable leaves a nonempty list with successive
+radii separated by at least 60. Then
+\(\sum_{p\in T}|p|/K\le 1+60/59\). The output of \(C_+u\) is
+supported on regular lists. Each contributing deletion of \(p\)
+leaves a prefix (in the sense of an input list) of maximum
+radius \(k\) with \(k\le K\le16k\), and \(|p|\le16k\).
+Denote the remaining sum by \(q\) and the full sum by \(P\).
+In particular \(K\le32R\) and \(|P|\le 2K+K/59\), so the
+Euclidean and periodic estimates agree near these lists.
+
+On \(|P|\ge K/10\), apply weighted Cauchy--Schwarz to the sum
+over insertions, with weights \(|p|/K\). Its square times the
+inverse energy weight is bounded by
+\begin{equation}\label{eq:away}
+ C\sum_{p}\frac{K}{|p|}\,
+          \frac{|a(p,q)|^2 |u(T\setminus p)|^2}{K^2}.
+\end{equation}
+The sum is over contributing positions. Integrate by first
+selecting the remaining list \(S\) and then \(p\).
+Since \(|a(p,q)|\le C|q|\le C k\) and
+\(\int_{|p|\le16k}(k/|p|)d\mu(p)\le C k^2\), the bound is
+\(C\|u\|_1^2\). For the last integral use bounded density near
+zero, and finite measure on the remaining radii bounded away from
+zero. More precisely, if \(16k>4R\), then \(k>R/4\), so even
+the contribution from outside the disk of radius \(4R\) is at most
+a constant times \(k^2\) by finite mass.
+
+\subsection{Duality after restricting the output}
+
+Let \(\Pi\) project onto the support of \(u\) by multiplication
+of kernels. For an arbitrary finite-degree test \(g\), every output
+\(T\) of \(\Pi C_+g\) is separated and satisfies \(|P|\ge0.98K\).
+Deleting any variable contributing to \(C_+\) leaves a separated
+list \(S\) of maximum radius \(k\), with \(|q|\asymp k\) and
+\(k\le K\le16k\). The remaining list need not be in the support of
+\(u\). Apply \eqref{eq:away} to this output with \(g\) in place of
+\(u\). Integrating over the deleted position first gives
+\[
+\begin{aligned}
+ \|\Pi C_+g\|_{-1}^2
+ &\le C\mathcal I_S \ind_{\mathcal A}(S)\,|g(S)|^2
+           \int_{|p|\le16k}\frac{k}{|p|}\,d\mu(p)\\
+ &\le C\mathcal I_S \ind_{\mathcal A}(S)\,k^2 |g(S)|^2
+ \le C\|g\|_1^2 .
+\end{aligned}
+\]
+Here \(\mathcal A\) consists of nonempty separated lists with
+\(k\le 2R\), so \(b(q)^2\asymp k^2\) on \(\mathcal A\). Since
+\(\Pi u=u\), we obtain
+\[
+ |\langle C_+^*u,g\rangle|
+ =|\langle u,\Pi C_+g\rangle|
+ \le \|u\|_1\,\|\Pi C_+g\|_{-1}
+ \le C\|u\|_1\|g\|_1 .
+\]
+Taking the supremum over unit tests and using density proves the full
+bound for \(C_+^*u\). Only the output of the raising operator was
+restricted. This avoids any need to estimate \(C_+g\) near zero total
+momentum for arbitrary \(g\).
+
+\subsection{The two possible deletions}
+
+Suppose now \(|P|<K/10\) and at least one deletion contributes.
+All variables of its remaining list except the largest have total
+length at most \(k/59\). Hence the deleted variable and that largest
+variable must be the two largest of the output, each of radius
+at least \(0.88K\). No other deletion can leave a separated list.
+Let \(S\) consist of the other variables, of sum \(q\), and write
+the two large ones \(y,p\), with \(r=|y|=K\). Then \(|q|\le r/59\),
+\(P=q+y+p\), and both choices fall in the \(C_+\) part. The two
+terms must be kept together in the sum
+\begin{equation}\label{eq:pair}
+       a(p,q+y) F_S(y)+ a(y,q+p) F_S(p).
+\end{equation}
+One or both factors may be outside the cutoff. If \(S\ne\varnothing\)
+it is a supported prefix. The two large radii are below \(3R\)
+and above \(\varepsilon/2\), by the size of the nonzero input.
+For a nonempty prefix of last radius \(k\) they exceed \(16k\).
+
+Use first \(r d(r)^{-12}/20\le |P|<r/10\). Separate the two
+squares. In the term containing \(F_S(y)\), for fixed \(S,y\),
+the \(p\)-integral of \(|P|^{-2}\) on this annulus is at most
+\(C \ell(d(r))\) by bounded density and the change of variable
+\(p\mapsto P\). Its coefficient satisfies
+\(|a(p,q+y)|^2\le C Q(q+y)\). For the other term exchange
+the two variables, enlarging the annulus by fixed factors since
+the radii and their \(d\)'s are comparable. Integrating over the
+remaining separated list costs at most
+\(C\mathcal I_S W(S)\ell(d(k))\) in total, by \eqref{eq:sum}, with \(S\) here
+denoting that remaining list. There are at most two choices
+independently of the degree.
+
+Finally suppose \(|P|<r d(r)^{-12}/20\). With \(S,y\) fixed,
+\eqref{eq:pair} vanishes at \(p_0=-q-y\). By \eqref{eq:insertion} the coefficient at resonance
+is \(-\kappa b(p_0)\) in I and J and \(-i\kappa(p_0)_1\) in N,
+and \eqref{eq:exchange} applies. Along the segment from \(p_0\) to \(p\) both
+large variables remain of size comparable to \(r\). The coefficients
+in \eqref{eq:pair} are bounded by \(Cr\) and their derivatives in \(p\)
+by \(C\), by \eqref{eq:insertion} (in J use \(b(p)\asymp r\) and the numerator
+of order \(r^2\)). Thus \eqref{eq:derivative} bounds \eqref{eq:pair} by
+\begin{equation}\label{eq:cancel}
+          C |P|\,d(r)^6\sqrt{W(S)}/r^2.
+\end{equation}
+In particular there is no logarithmic integral down to
+\(\sqrt\lambda\) in the variable \(P\). Multiply the square by
+the inverse energy weight, at most \(C/|P|^2\), and integrate
+in \(P\) over this disk of area \(O(r^2d(r)^{-24})\).
+Integrating next in \(y\) gives the bound
+\[
+           CW(S)\int_0^{3R}d(r)^{-12}\frac{dr}{r}
+                         \le C'W(S) .
+\]
+The integral is finite by \eqref{eq:scale}, including for the empty prefix
+with \(W=1\). The prefix and the largest two variables are unique
+up to exchanging the pair. Summation by \eqref{eq:sum} gives \eqref{eq:unordered}.
+
+Since \(A=B+C_+-B^*-C_+^*\), \eqref{eq:ordered} and \eqref{eq:unordered} finish \eqref{eq:target}.
+The estimate includes creation outside the trial support and every
+contraction. In particular no exceptional output has been removed
+from the residual in \eqref{eq:target}.
+
+\section{Variance bounds at deterministic times}\label{sec:time}
+
+By \eqref{eq:parity}, \eqref{eq:conductance} and \eqref{eq:target}, after taking the finite-dimensional limit,
+\begin{equation}\label{eq:resolvent}
+                   F_\lambda(j)\asymp D_*
+              \asymp (\log(1/\lambda))^{1/(1+\alpha)} .
+\end{equation}
+Indeed \(K^2\le C D_*\) in the limiting inequalities and the
+source pairing is at least a positive constant times \(D_*\).
+
+In J the first-coordinate drift has the additional term
+\(g=\frac12\sum_e |g_e| e_1\cdot e\).
+Its resolvent stays bounded in the stationary law. For any test \(z\), changing
+variables by \(T_e\) and reversing the edge gives
+\[
+ \langle g,z\rangle=-\tfrac14\sum_e(e_1\cdot e)
+                    \E\big[|g_e|\,\delta_e z\big].
+\]
+Its absolute value is at most \(C\|z\|_1\) uniformly on the tori,
+since the gaps have uniformly bounded second moment. Apply \eqref{eq:comparison}
+to \(f=g\) to obtain
+\[
+  F_\lambda(g)=\langle g,v_g\rangle\le C\|v_g\|_1
+                         \le C\sqrt{F_\lambda(g)},\qquad F_\lambda(g)\le C^2.
+\] The same covariance
+passage as in \secname{fourier} applies. This use of stationarity would fail for
+an initial atom at the zero profile.
+
+Let \(\sigma\) be independent exponential time of rate \(\lambda\).
+For a stationary real observable \(f\),
+\begin{equation}\label{eq:exponential}
+ \E\left[\left(\int_0^\sigma f_s\,ds\right)^2\right]
+       =\frac2\lambda\int_0^\infty e^{-\lambda t}\E[f_0 f_t]dt .
+\end{equation}
+For \(0<s<u\) the survival factor is \(e^{-\lambda u}\) and
+the covariance is \(\E[f_0 f_{u-s}]\). Set \(t=u-s\) and integrate
+in \(s\), giving \(1/\lambda\). The other time order gives the same
+integral. In the
+continuous cases the Brownian displacement at \(\sigma\) has
+coordinate norm \(O(\lambda^{-1/2})\) in \(L^2\). In J the same
+holds for the compensated jump sum by its isometry and stationary
+finite mean rates, and for the time integral of \(g\) by \eqref{eq:exponential}.
+No independence between these terms and the integral of \(j\)
+is needed. Since \(D_*\to\infty\), the triangle inequality in
+both directions gives
+\[
+ \E[(X_\sigma^1)^2]\asymp\lambda^{-1}D_* .
+\]
+Since
+\(\E[(X_\sigma^1)^2]=\lambda\int_0^\infty e^{-\lambda t}\E[(X_t^1)^2]\,dt\),
+this proves the asserted Laplace orders. Exchange the coordinate
+labels for the other component in I and J, with \(m\) also
+relabeled if necessary.
+
+\subsection{Removing exponential observation}
+
+The preceding estimate yields both bounds at \emph{every} sufficiently
+large deterministic time without monotonicity. Write
+\(M(t)=\E[(X_t^1)^2]\), \(L(t)=(\log(e+t))^\beta\), with
+\(\beta=1/(1+\alpha)\), and let \(\sigma_b\) be exponential of mean
+\(b\), independent of the process. Stationary increments give
+\(M(t)\le2M(s)+2M(t-s)\) for \(0\le s\le t\). Hence
+\[
+ M(t)\le\frac4t\int_0^t M(s)\,ds
+       \le4e\,\E M(\sigma_t)\le C t L(t).
+\]
+Enlarge \(C\) to cover small times using the \(O(t+t^2)\) bound
+from the noise isometry and the stationary drift second moment.
+
+For a deterministic \(u=nt+s\), \(0\le s<t\), Minkowski's inequality
+and stationary increments give
+\(\sqrt{M(u)}\le n\sqrt{M(t)}+\sqrt{M(s)}\).
+Integrate the squared bound for \(u=\sigma_{Kt}\), \(K\ge1\).
+Since \(\E n^2\le \E(\sigma_{Kt}/t)^2=2K^2\) and \(L(Kt)\ge L(t)\),
+\[
+ c_0 Kt L(t)\le \E M(\sigma_{Kt})\le 4K^2 M(t)+2C t L(t)
+ \quad\Longrightarrow\quad
+ M(t)\ge \frac{c_0K-2C}{4K^2}\,tL(t)
+\]
+for all large \(t\) with \(c_0>0\) independent of \(K\).
+Fix \(K>4C/c_0\). This completes the proofs of
+Theorems~\ref{thm:I}--\ref{thm:J}.\hfill\(\square\)
+
+\section{The anisotropic corrector}\label{sec:corrector}
+
+We now prove \thmref{joint}. We can assume \(\nu=1\), since the process
+\(X_{s/\nu}\) has noise parameter one and coupling \(\gamma/\nu\).
+Use \(\lambda=1/T\) and abbreviate \(D_*\) by \(D\) throughout
+Sections~\ref{sec:corrector}--\ref{sec:limit}. In particular
+\(D\asymp(\log T)^{2/3}\) tends to infinity.
+
+The argument needs three estimates. First the resolvent error must be
+smaller in energy than the trial itself. Second the corrector must
+stay small along the entire path. Third the quadratic variation of
+the associated martingale must concentrate. All three will use the
+same trial \eqref{eq:first}--\eqref{eq:extension}, with no truncation in the resolvent equation.
+
+\subsection{The error in the equation}
+
+In N the angular numerator for a creation from total momentum \(q\)
+has square \(\gamma^2 Q(q)\) even for unordered insertions. We claim
+\begin{equation}\label{eq:error}
+ \|j-(\lambda+S-A)u\|_{-1}^2+\lambda\|u\|_2^2
+          \le C D^{1/2},\qquad
+             \langle u,Su\rangle\sim D.
+\end{equation}
+Here \(\|\cdot\|_2\) denotes ordinary Gaussian \(L^2\).
+All kernel estimates refer to non-atomic integrals. We explain below
+how to use them with finite-dimensional dynamics.
+
+The cancellation follows from the decomposition
+\[
+ \begin{aligned}
+ j-(\lambda+S-A)u
+ &= (j+Bu-\mathcal H u)+(\mathcal H u-Su-B^*u)\\
+ &\quad +C_+u-C_+^*u-\lambda u .
+ \end{aligned}
+\]
+
+For the first defect of \eqref{eq:ordered} the proof there gives \(O(D^{1/2})\)
+for its squared norm by \eqref{eq:sum}. For the second, subtract the bare
+part \(Su\) from \(\mathcal H u\) before estimating. The remainder
+after \(B^*u\) is bounded by \eqref{eq:lowering}, also costing \(O(D^{1/2})\)
+in squared norm. For \(C_+u\), in \eqref{eq:away} use the exact squared
+numerator above. Integrating \(K^{-2}K/|p|\) over \(|p|\le16k\)
+costs a constant, so \eqref{eq:away} costs \(C\mathcal I_S W(S)\).
+The two near-cancellation bounds in \secname{resonance} already cost \(O(D^{1/2})\).
+
+For \(C_+^*u\) let \(\Pi\) restrict to the support of \(u\).
+We have
+\begin{equation}\label{eq:dual}
+ \|d(K)\Pi C_+g\|_{-1}^2\le C\|g\|_1^2,\qquad
+ \|u/d(K)\|_1^2\le C D^{1/2},
+\end{equation}
+where \(K\) is the largest output radius, and \(g\) is arbitrary.
+For the first inequality a contributing deletion cannot remove the
+largest variable. Such an insertion belongs to \(B\), or starts at
+the empty list and has coefficient zero. Thus \(K=k\). All earlier
+variables have radius at most \(Ck\,d(k)^{-12}\) by the separation
+bound in \eqref{eq:expansion} for the \emph{last} extension of the
+output. The integral in the restricted estimate of \secname{resonance}
+now satisfies
+\[
+ d(k)^2\int_{|p|\le \min\{k,Ck\,d(k)^{-12}\}}
+                 \frac{k}{|p|}\,d\mu(p)
+ \le C' k^2 d(k)^{-10}\le C' k^2 .
+\]
+This gives the first inequality in \eqref{eq:dual}. For the second,
+apply \eqref{eq:terminal} to the final variable. After division by
+\(d(K)^2\), each parent of weight \(W(S)\) costs at most
+\[
+ C W(S)\int_0^{2R}d(r)^{-5/2}\,\frac{dr}{r}\le C'W(S).
+\]
+Summing by \eqref{eq:sum}, with one extra term for the empty prefix,
+gives \(O(D^{1/2})\). In the dual pairing \(K\) acts on the common
+output list. Consequently, for every test \(g\),
+\[
+ \begin{aligned}
+ |\langle C_+^*u,g\rangle|
+ &=\big|\langle u/d(K),\,d(K)\Pi C_+g\rangle\big|\\
+ &\le \|u/d(K)\|_1\,\|d(K)\Pi C_+g\|_{-1}
+ \le C D^{1/4}\|g\|_1 .
+ \end{aligned}
+\]
+This proves \(\|C_+^*u\|_{-1}^2\le C D^{1/2}\) on the entire space.
+
+Similarly \(\lambda\|u\|_2^2\le C D^{1/2}\) by \eqref{eq:terminal}, since the
+extra weight on the last variable is at most \(C\lambda/r^2\)
+for \(r\ge\varepsilon\), and
+\(\int_\varepsilon^{2R}\lambda r^{-3}\,dr\le1/2\).
+This also bounds
+\(\|\lambda u\|_{-1}^2\). Adding the defects proves the first
+part of \eqref{eq:error}. Finally \eqref{eq:first}, \eqref{eq:angular} and \eqref{eq:integral} give
+\(\langle j,u\rangle=D+O(1)\). The two end transitions have
+bounded logarithmic length, and the density error integrates
+absolutely. Pair the equation with \(u\), use skewness,
+\(\|u\|_1^2=O(D)\) and the error just proved. This gives the
+more precise estimate
+\[
+ \langle u,Su\rangle
+ =\langle j,u\rangle-\lambda\|u\|_2^2
+    +O\big(D^{1/4}D^{1/2}\big)=D+O(D^{3/4}).
+\]
+In I and J the preceding bounds allow an error of the same order
+as the leading energy.
+
+\subsection{Energy in a band and in high degrees}
+
+For a Gaussian polynomial \(f=\sum f_n\), with \(f_n\) its component
+of degree \(n\), write \( |f|_{s,w}^2=\sum_n w^n\|f_n\|_s^2\)
+for \(s=1,-1\) and \(w\ge1\). In this notation \(s=0\) will mean
+the ordinary squared \(L^2\) norm in each summand. Denote by \(u_r\)
+the part of \(u\) whose largest radius belongs to \([r,2r)\),
+where \(r=2^\ell\varepsilon,\ \ell\ge0\), up to \(2R\). We will use
+\begin{equation}\label{eq:band}
+ |u_r|_{1,w}^2\le C_w d(r)^{-1/2}(D/d(r))^{w/2},
+ \qquad
+ |u|_{1,w}^2\le C_w D\quad(1\le w<2).
+\end{equation}
+For the first estimate use \eqref{eq:terminal} on the last variable, and sum the
+preceding ones with \(wK(s)\) in place of \(K(s)\) in \eqref{eq:iteration}.
+This costs at most \(C_w(D/d(r))^{w/2}\) by \eqref{eq:scale} and comparability
+within the band. Here \(w\) can be any fixed number at least one.
+For the second estimate integrate the last variable from
+\(\varepsilon\) to \(2R\) in this argument. Below \(R\) the
+bound becomes \(C_w D^{w/2}\int_1^D v^{-w/2}dv\). The range
+above \(R\) costs \(O_w(D^{w/2})\). In particular the gradient
+energy in degrees above \(m\) is bounded by \(C D(3/2)^{-m}\).
+
+\section{Uniform control along a path}\label{sec:paths}
+
+We first record elementary maximal bounds in the finite approximations
+of \secname{stationary}. Write \(\eta_s\) for the stationary state, and
+\(\nabla_D=(D_1,D_2)\) for translation derivatives. For \(p=2,4\)
+respectively let \(w_p=1,4\). For any polynomial \(f\) one has
+\begin{equation}\label{eq:maximal}
+ \|f\|_{L^p}\le C |f|_{0,w_p},\qquad
+ \left\|\sup_{s\le h}\left|\int_0^s f(\eta_v)\,dv\right|\right\|_{L^p}
+   \le C\sqrt h(1+\sqrt{\lambda h})\,|f|_{-1,w_p}.
+\end{equation}
+For the first inequality at \(p=4\), a single degree \(n\) has
+\(\|f_n\|_4^2\le 3^n\|f_n\|_2^2\). Indeed the product of two
+Wick tensors of degree \(n\) is a sum over \(b\) pairings across
+the factors, with coefficient \(\binom nb^2 b!\) in unnormalized
+Wick notation. This follows by multiplying the two generating
+exponentials in \secname{fourier} and expanding their scalar cross factor. Each
+contraction has tensor norm at most the product of the original
+norms by Cauchy--Schwarz. Thus the ratio of the \(L^2\) norm of
+the square to \(\|f_n\|_2^2\) is at most
+\[
+ \sum_{b=0}^n \binom nb\sqrt{\binom{2(n-b)}{n-b}}
+ \le \sum_b \binom nb 2^{n-b}=3^n.
+\]
+Summing the \(L^4\) norms by Cauchy--Schwarz with ratio \(3/4\)
+proves the assertion.
+
+For a polynomial \(G\), its forward martingale is
+\[
+ M_s(G)=G(\eta_s)-G(\eta_0)-\int_0^s LG(\eta_v)dv
+       =\sqrt2\int_0^s\nabla_D G(\eta_v)\cdot dB_v .
+\]
+Its supremum up to \(h\) has \(L^p\) norm at most
+\(C\sqrt h\,\||\nabla_D G|\|_{L^p}\). For \(p=2\) use the
+martingale isometry and maximal inequality. For \(p=4\) apply
+the maximal inequality and It\^o's formula for the fourth power,
+bounding the resulting integral by
+\(C \E[\sup |M|^2\int_0^h|\nabla_D G|^2dv]\), then use
+Cauchy--Schwarz and stationarity. Stopping first justifies this
+argument. The reversed process on \([0,h]\) has generator
+\(-S-A\) and the same noise estimate by \secname{stationary}. Add the forward
+martingale up to \(s\) and the reversed martingale increment
+from \(h-s\) to \(h\). Their sum equals
+\(2\int_0^s SG(\eta_v)dv\). Use \(G=(\lambda+S)^{-1}f\),
+which is still a polynomial. Summing squared component norms gives
+\[
+ |\nabla_D G|_{0,w_p}^2+\lambda |G|_{0,w_p}^2=|f|_{-1,w_p}^2 .
+\]
+The supremum of the reversed increment is bounded by twice the
+supremum of the reversed martingale.
+The remaining integral of \(\lambda G\) costs at most
+\(h\lambda\|G\|_{L^p}\). This proves \eqref{eq:maximal}.
+
+\subsection{The generator on a single band}
+
+Next we use a rough bound that suffices on short intervals,
+\begin{equation}\label{eq:rough}
+                  |L u_r|_{-1,4}\le C\sqrt{\log T}\,|u_r|_{1,8}.
+\end{equation}
+As in \eqref{eq:error} this estimate is for the limiting integrals.
+For \(|q|\le 3R\),
+\(\int(\lambda+|p+q|^2)^{-1}d\mu(p)\le C\log T\)
+for large \(T\), by bounded density on the disk of radius \(4R\)
+and finite mass elsewhere. In a raising term from degree \(n\)
+use the sum of squares times \(n+1\), then integrate the new
+variable against that denominator. The coefficient has square
+\(\gamma^2 q_1^2\le C|q|^2\). For lowering, the prefactor
+\(|q_1|/\sqrt{\lambda+|q|^2}\) is bounded. Apply Cauchy--Schwarz
+in the integrated variable using the weights
+\(\lambda+|p+q|^2\) and its reciprocal. The sum of the remaining
+variables has length at most \(3R\) by separation. The change of
+factorial costs at most \(n\) for lowering. These linear factors
+and the change in degree are absorbed by \(8^n\) in place of
+\(4^n\). The \(S\) term is bounded directly by the positive norm.
+
+\subsection{A diagonal choice of finite grids}\label{sec:diagonal}
+
+Fix a horizon \(H\ge1\) and an arbitrary sequence \(T_j\to\infty\).
+For the moment hold \(T=T_j\) fixed, with \(\lambda=1/T\) and
+\(\varepsilon=T^{-1/2}\). Write \(\mathcal Q_T\) for the finite
+collection of scalar quantities comprising the squared norms and
+pairings in \eqref{eq:error}, \eqref{eq:band} (using \(w=3/2\)
+globally and \(w=8\) on each band), \eqref{eq:rough}, the squared
+band \(L^2\) norms, and the squared negative norms of the derivatives
+and centered products in \eqref{eq:concentration} below for every
+\(1\le m\le N_\varepsilon\). For \(Q\in\mathcal Q_T\) denote the
+corresponding value on grid \(n\) by \(Q_n\), centering with the
+expectation on that grid.
+
+For each such \(Q\), \(Q_n\to Q\) as \(n\to\infty\).
+In fact the Wick formula reduces the centered products to finitely many
+contractions. In the square of a contraction the two copies use
+independent integration variables. Within each original kernel its
+surviving slots and contracted slots are distinct integration slots.
+A sign reversal across the two factors imposes no tie within either
+one. Ties of radii and band boundaries have limiting product measure
+zero. Thus the bounded product-integral argument of \secname{fourier}
+applies with the denominator bounded below by the fixed \(\lambda\).
+This also covers contraction terms present on atomic grids.
+
+Write \(X^{[n]}\) for the coupled finite approximation. At this fixed
+\(T\), \secname{fourier} gives convergence in probability on \([0,HT]\).
+If \(j^{[n]}\) is its stationary drift, then
+\[
+ \sup_n\E|X_T^{[n],1}|^4
+ \le C T^2+C T^3\sup_n\int_0^T\E|j_s^{[n]}|^4\,ds
+ \le C(T^2+T^4).
+\]
+Uniform integrability therefore gives convergence of the second
+moment separately. Choose \(n_j>n_{j-1}\) large enough that
+\[
+ \begin{aligned}
+ \max_{Q\in\mathcal Q_T}|Q_{n_j}-Q|&\le T^{-10},\\
+ \Prob\!\left(\sup_{s\le HT}|X_s^{[n_j]}-X_s|>T^{-1}\right)&\le T^{-1},\\
+ \big|\E[(X_T^{[n_j],1})^2]-\E[(X_T^1)^2]\big|&\le T^{-1}.
+ \end{aligned}
+\]
+Such an index exists by taking the maximum of the finitely many
+thresholds at this \(T\). We henceforth suppress the grid index
+along this diagonal. Each squared estimate incurs at most \(T^{-10}\)
+of additive error. Even in a sum of norms over \(O(\log T)\) bands
+this adds only \(O(T^{-5}\log T)\) before the time factors.
+No rate of grid convergence as \(T\to\infty\) is assumed.
+
+\subsection{The corrector on the full interval}
+
+On each band take \(h=(r^2\log T)^{-1}\), so \(\lambda h\le1\)
+for large \(T\). On any interval of length at most \(h\), the
+\(L^4\) norm of the supremum of \(|u_r(\eta_s)|\) is bounded by
+\[
+               C r^{-1} d(r)^{-1/4}(D/d(r))^2 .
+\]
+Indeed use \eqref{eq:maximal} for the initial value, the martingale estimate
+for \(M(u_r)\) and \eqref{eq:maximal}--\eqref{eq:rough} for the integral of \(Lu_r\).
+On the support \(\lambda+|P|^2\asymp r^2\), and \eqref{eq:band} with \(w=8\)
+gives the displayed bound, since
+\[
+ r^{-1}+\sqrt h+\sqrt{h\log T}\le 3r^{-1}.
+\]
+Take the fourth root of the sum of
+fourth moments over the at most \(1+HT r^2\log T\) intervals.
+For \(r=2^\ell\varepsilon\) the cost after division by
+\(\sqrt{TD}\) is at most
+\[
+ C_H(\log T)^{1/4} D^{-3/4}\,2^{-\ell/2}
+                \left(\frac{D}{d(r)}\right)^{9/4}.
+\]
+Sum over bands by the triangle inequality to obtain
+\begin{equation}\label{eq:supremum}
+ \frac{\|\sup_{s\le HT}|u(\eta_s)|\|_4}{\sqrt{TD}}
+ \le C_H (\log T)^{1/4}D^{-3/4}
+        \sum_{\ell\ge0}2^{-\ell/2}(1+\ell)^{3/2}=o(1).
+\end{equation}
+Here \(D/d(2^\ell\varepsilon)\le C(1+\ell)^{2/3}\) by \eqref{eq:scale} and
+\(D\asymp(\log T)^{2/3}\).
+
+In \eqref{eq:error} we may delete \(\lambda u\) from the equation at the
+same error cost. Thus \eqref{eq:maximal} with \(p=2\) applied to \(j+Lu\)
+and \eqref{eq:supremum} prove
+\begin{equation}\label{eq:approximation}
+ \E\sup_{s\le HT}
+       \left|\frac{X^1_s-M_s(u)}{\sqrt{TD}}\right|^2=o(1).
+\end{equation}
+Indeed,
+\[
+ X_s^1-M_s(u)=\sqrt2 B_s^1+u(\eta_0)-u(\eta_s)
+                   +\int_0^s(j+Lu)(\eta_v)\,dv .
+\]
+The normalized Brownian term has squared maximal cost \(O_H(D^{-1})\).
+The corresponding cost of the last integral is at most \(C_H D^{-1/2}\). Stationarity is used throughout this estimate.
+
+\section{Concentration of quadratic variation}\label{sec:bracket}
+
+We show that a positive proportion of the gradient energy cannot
+be confined to a narrow interval of radii of \emph{any} variable in
+a fixed degree. This suffices even when many variables in a product
+are contracted.
+
+Let \(f\) be one degree \(n\ge1\) of \(D_i u\), and use the
+measure \(|f(p_1,\ldots,p_n)|^2d\mu^n/n!\) on its kernel.
+It has mass \(O(D)\). For each fixed \(b>1\), its mass on
+lists having at least one variable in \([v,bv]\) in radius is
+\begin{equation}\label{eq:window}
+           O_{n,b}((1+\log D)^{n-1})=o(D)
+\end{equation}
+uniformly in \(v>0\). To see this, sort the variables and bound
+the final gradient weight by \(|P|^2\). Use \eqref{eq:shell} on earlier
+variables and \eqref{eq:terminal} on the last. If the specified radius is last,
+its logarithmic length is bounded and each earlier integral
+costs \(O(1+\log D)\). If the radius is earlier, say \(s\),
+the last integral costs at most \(C d(s)\) by \eqref{eq:integral}, using the
+ordering. But \(sK(s)d(s)\) is bounded by \eqref{eq:shell}. Integrate \(s\)
+over the specified interval and bound the remaining earlier
+integrals by \(O(1+\log D)\) each, dropping ordering constraints
+after estimating the last integral. This proves \eqref{eq:window}.
+
+For any nonempty subset of the variables its sum has length
+between \(0.98\) and \(1.02\) times its own largest radius by
+separation. Consequently for each fixed \(L_0>1\) the mass where
+this sum belongs to a disk of radius \(L_0\varepsilon\) is
+\(o(D)\), uniformly in the center. For centers of norm at most
+\(2L_0\varepsilon\) the largest subset radius lies between
+\(\varepsilon\) and \(4L_0\varepsilon\). For the others it is
+within fixed factors of the center norm. Apply \eqref{eq:window} in each case.
+
+\subsection{Centered products at fixed degree cutoff}
+
+Let \(u^{(m)}\) contain degrees up to \(m\) and set
+\[
+ G_i=D_i u^{(m)},\qquad
+ Z_m=G_1^2+G_2^2-\E[G_1^2+G_2^2].
+\]
+For fixed \(m\) we have
+\begin{equation}\label{eq:concentration}
+       \lambda\|Z_m\|_{-1}^2=o(D^2),\qquad
+       \lambda\|G_i\|_{-1}^2=o(D).
+\end{equation}
+For the second bound split according to whether the total
+momentum has length at most \(L_0\varepsilon\). Use the disk bound
+inside and \(\lambda/(\lambda+|P|^2)\le L_0^{-2}\) outside.
+Send \(T\to\infty\) and then \(L_0\to\infty\).
+
+For the first bound expand the Wick products as in \secname{paths}, including
+all orders of contraction. Centering removes exactly the terms
+with no remaining variables. Before symmetrizing, each remaining
+kernel is a fixed multiple of
+\[
+            \int f(x,z)g(y,-z)\,d\mu^{\otimes b}(z)
+\]
+for two component kernels, with \(b\) contracted variables and
+lists \(x,y\) at least one of which is nonempty. The minus sign
+comes from conjugacy of Fourier variables. Cauchy--Schwarz gives a product of marginals,
+\[
+ \left|\int f(x,z)g(y,-z)\,d\mu^{\otimes b}(z)\right|^2
+ \le
+ \int |f(x,z)|^2\,d\mu^{\otimes b}(z)
+ \int |g(y,-z')|^2\,d\mu^{\otimes b}(z').
+\]
+The total mass of that product is \(O_m(D^2)\), including when
+one list is empty. In the disk \(|\sum x+\sum y|\le L_0\varepsilon\)
+its mass is \(o(D^2)\), by fixing the other list and using the
+uniform disk estimate on a nonempty one. Symmetrization cannot
+increase the weighted norm because the total frequency is invariant
+under permutations. There are only finitely many terms for fixed
+\(m\). More explicitly, for each fixed \(m\) and \(L_0>1\) the disk estimate
+and its complement give
+\[
+ \frac{\lambda\|Z_m\|_{-1}^2}{D^2}
+ +\sum_{i=1}^2\frac{\lambda\|G_i\|_{-1}^2}{D}
+ \le o_{m,L_0}(1)+C_m L_0^{-2}.
+\]
+Here the small term tends to zero as \(T\to\infty\). Take this
+limit at fixed \(m,L_0\), then let \(L_0\to\infty\) at fixed \(m\).
+This proves \eqref{eq:concentration} for the non-atomic integrals
+and hence along the diagonal of \secname{diagonal}.
+
+\subsection{Removing the degree cutoff in the bracket}
+
+For \(t\in[0,H]\), put
+\[
+ A_m(t)=\frac1{TD}\int_0^{Tt}Z_m(\eta_s)\,ds,\qquad
+ C_{m,i}(t)=\frac1{T\sqrt D}\int_0^{Tt}G_i(\eta_s)\,ds .
+\]
+Denote the time supremum norm by \(\|\cdot\|_\infty\).
+Since \(\lambda=1/T\), \eqref{eq:maximal} at \(p=2\) yields
+\[
+ \E\|A_m\|_\infty^2+\sum_i \E\|C_{m,i}\|_\infty^2
+ \le C_H\left(\frac{\lambda\|Z_m\|_{-1}^2}{D^2}
+          +\sum_i\frac{\lambda\|G_i\|_{-1}^2}{D}\right)=o_m(1)
+\]
+as \(T\to\infty\) for each fixed \(m\).
+
+Write \(A_\infty,C_{\infty,i}\) for the same expressions formed with
+the full \(u\), including its own centering. Put \(\mathcal G=\nabla_Du\)
+and \(\mathcal G_m=\nabla_Du^{(m)}\) in this paragraph. By \eqref{eq:band},
+\(\|\mathcal G-\mathcal G_m\|_2^2\le C D(3/2)^{-m}\) and
+\(\|\mathcal G\|_2+\|\mathcal G_m\|_2\le C\sqrt D\). Stationarity and the difference of
+squares give
+\[
+\begin{aligned}
+ \E\|A_\infty-A_m\|_\infty
+ &\le\frac{2H}{D}\,\|\mathcal G-\mathcal G_m\|_2
+                      \big(\|\mathcal G\|_2+\|\mathcal G_m\|_2\big)
+ \le C_H(3/2)^{-m/2},\\
+ \E\|C_{\infty,i}-C_{m,i}\|_\infty
+ &\le\frac{H}{\sqrt D}\,\|\mathcal G-\mathcal G_m\|_2
+ \le C_H(3/2)^{-m/2}.
+\end{aligned}
+\]
+The factor \(2\) in the first line accounts for centering. Thus
+\[
+ \limsup_{T\to\infty}
+ \left(\E\|A_\infty\|_\infty+\sum_i\E\|C_{\infty,i}\|_\infty\right)
+ \le C_H(3/2)^{-m/2}
+\]
+for every \(m\). Sending \(m\to\infty\) last proves convergence
+to zero in maximal \(L^1\). The order of limits is first the grid
+approximation at each fixed \(T\), then \(T\to\infty\) at fixed
+\(m,L_0\), then \(L_0\to\infty\), and finally \(m\to\infty\).
+The degree cutoff \(m\) is used only for bracket estimates. The
+equation in \eqref{eq:error} and the approximation
+\eqref{eq:approximation} always use the full trial.
+
+\section{The joint functional limit}\label{sec:limit}
+
+Consider the continuous martingale
+\[
+          Y_t=\left(M_{Tt}(u)/\sqrt{TD},\sqrt{2/T}\,B^2_{Tt}\right).
+\]
+Its bracket is
+\[
+ \langle Y\rangle_t=
+ 2\begin{pmatrix}
+   t\langle u,Su\rangle/D+A_\infty(t) & C_{\infty,2}(t)\\
+   C_{\infty,2}(t) & t
+ \end{pmatrix}.
+\]
+Indeed \(\E|\nabla_D u|^2=\langle u,Su\rangle\), and the two
+coordinates share the noise \(B^2\). By \secname{bracket} and
+\eqref{eq:error}, the matrix converges to \(2tI\) uniformly on
+\([0,H]\) in \(L^1\).
+
+Here are details of the continuous martingale limit used in this
+step. Stop when a diagonal bracket first differs from \(2t\) by
+\(\delta>0\) or more, or at \(H\). For fixed \(\delta\) the
+probability of stopping early tends to zero. On a deterministic
+interval of length \(\delta\), each stopped component has bracket
+increment at most \(4\delta\). The probability that its absolute
+increment from the left endpoint ever exceeds \(x>0\) there is
+at most \(2\exp(-x^2/(8\delta))\), by applying the positive
+exponential martingale bound with both signs, optimized at
+\(x/(4\delta)\). The bound follows directly by stopping
+\(\exp(\theta M-\theta^2\langle M\rangle/2)\) at the crossing.
+Two adjacent intervals control all increments at distances at most
+\(\delta\). A union bound over a grid of this mesh, followed by
+\(\delta\downarrow0\), proves tightness. For finite-dimensional
+laws use the same stopping with fixed \(\delta\), and a bounded
+deterministic vector step function \(c\). The complex exponential
+\[
+ \exp\left(i\int c\cdot dY+
+       \tfrac12\int c^{\mathsf T}\,d\langle Y\rangle\, c\right)
+\]
+for the stopped martingale has mean one by It\^o's formula and
+bounded modulus, since the stopped trace is bounded by \(4H+2\delta\) and the quadratic
+form is bounded by this trace times \(\|c\|_\infty^2\). The real
+term in the exponent converges in probability to \(\int |c|^2dt\)
+and is bounded. Hence the limiting characteristic function of
+the linear combination of increments is
+\(\exp(-\int |c|^2dt)\). This identifies independent Brownian
+components of variance rate two. Removing the stop does not change
+the limit.
+
+By \eqref{eq:approximation} the rescaled displacement has the same
+joint limit. For the moment claim we use the stronger mean-square
+approximation. The isometry and \eqref{eq:error} give
+\[
+ \E[M_T(u)^2]=2T\langle u,Su\rangle\sim 2TD,\qquad
+ \big|\|X_T^1\|_2-\|M_T(u)\|_2\big|=o(\sqrt{TD}).
+\]
+The coupling probability and the separate second-moment estimate
+of \secname{diagonal} transfer the path law and the equivalent to
+the continuous polymer along every sequence. At \(\nu=1\),
+\[
+ D^{3/2}=1+\tfrac32(2\pi m_0\gamma^2)\log(R\sqrt T)
+        =\tfrac{3\pi m_0\gamma^2}{2}\log T+O(1).
+\]
+Finally \(X_{s/\nu}\) has coupling \(\gamma/\nu\) because both time
+integrals in the memory term are rescaled. Replacing \(T\) by \(\nu T\)
+in the unit-noise result and using \(\log(\nu T)/\log T\to1\) gives
+the forced variance equivalent
+\(2\nu a\,T(\log T)^{2/3}\) and the two limiting variance rates
+\(2\nu a,2\nu\). This proves \thmref{joint}.\hfill\(\square\)
+
+\section{Scope and finite checks}\label{sec:checks}
+
+Stationarity enters both the resolvent estimates and the passage to
+deterministic times. There is also a direct obstacle to changing the
+lattice initial law by a density. Starting from zero heights, the
+total jump rate through time \(t\) is at most \(4(1+t)\).
+Only finitely many jumps occur by that time, so only finitely many
+nearest-neighbor differences of the occupation profile can be nonzero.
+Under the stationary free-field law each individual gap has a continuous
+nondegenerate Gaussian distribution. Almost surely none of the countably
+many gaps vanishes. These two laws of the field rooted at the particle
+are mutually singular, even at an independent exponential time. Whether
+they have the same displacement scaling remains open.
+
+The accompanying program \texttt{verify.py} checks finite identities
+used in the proof. For \eqref{eq:parity} it uses
+18 distinct rational systems with four trials each (72 tests).
+Write \(F=F_\lambda(j)>0\), \(a=\mathcal D(u)\),
+\(b=\|j+Au\|_{-1}^2\) and \(x=\max\{F,\langle j,u\rangle^2/F\}\).
+The program checks the exact budget \(x\le(\sqrt a+\sqrt b)^2\)
+over the rationals by testing
+\[
+ x\le a+b\qquad\text{or}\qquad (x-a-b)^2\le4ab .
+\]
+Reversing the skew sign breaks the adjoint identity in all 72 tests.
+The inequalities alone cannot distinguish the two signs, since changing
+the sign of the even part of the trial preserves its energy and pairing
+and exchanges the residual norms.
+
+Further checks cover the update and conjugation in
+\eqref{eq:insertion}, exchange at resonance in \eqref{eq:exchange},
+the angular algebra of \eqref{eq:angular}, ordered multiplicities,
+Wick products and the disk geometry used in \eqref{eq:window}.
+On a collinear grid of twelve modes in N, enumeration of all \(1{,}820\)
+multisets through degree four includes \(612\) nonzero outputs outside
+the trial support. All \(41\) nonempty lists of zero total frequency
+give cancellation. These tests use supplied radial parameters. The
+uniform estimates and stochastic limits are proved analytically.
+The supplementary finite walk calculations in the program imply no
+scaling theorem for flat initial data.
+
+\pdfbookmark[1]{Author contributions and AI disclosure}{contributions}
+\section*{Author contributions and AI disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{9}
+
+\bibitem{CG}
+G.~Cannizzaro and H.~Giles.
+\emph{An invariance principle for the 2d weakly self-repelling Brownian polymer}.
+Preprint, 2024.
+\href{https://arxiv.org/abs/2403.06730}{arXiv:2403.06730}.
+
+\bibitem{TV}
+B.~Tóth and B.~Valkó.
+\emph{Superdiffusive bounds on self-repellent Brownian polymers and
+diffusion in the curl of the Gaussian free field in \(d=2\)}.
+Preprint, 2010.
+\href{https://arxiv.org/abs/1012.5698}{arXiv:1012.5698}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,43 @@
+cff-version: "1.2.0"
+type: software
+title: "Finite checks for stationary planar self-repulsion"
+message: "Please cite the accompanying preprint using the preferred citation below."
+version: "1.0.0"
+date-released: "2026-12-28"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+contact:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+abstract: >-
+  Standalone Python checks of Gaussian creation and contraction, resolvent
+  inequalities, cancellation at zero total frequency, and finite path identities
+  for stationary planar self-repulsion.
+keywords:
+  - self-repelling Brownian polymer
+  - true self-avoiding walk
+  - superdiffusion
+  - Gaussian chaos
+preferred-citation:
+  type: unpublished
+  title: >-
+    t√(log t) and t(log t)^(2/3) superdiffusion for the stationary
+    two-dimensional self-repelling Brownian polymer and the lattice
+    true self-avoiding walk
+  authors:
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: "qianpeng@student.unimelb.edu.au"
+  year: 2026
+  date-published: "2026-12-28"

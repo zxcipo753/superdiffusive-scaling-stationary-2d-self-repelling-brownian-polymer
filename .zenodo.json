@@ -1,0 +1,27 @@
+{
+  "title": "t√(log t) and t(log t)^(2/3) superdiffusion for the stationary two-dimensional self-repelling Brownian polymer and the lattice true self-avoiding walk",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "We prove annealed variance bounds at fixed coupling for three stationary two-dimensional models. For the isotropic self-repelling Brownian polymer and a lattice true self-avoiding walk with unbounded jump rates, each coordinate variance has order t√(log t) at every sufficiently large deterministic time. For the polymer forced along one axis, the forced variance is asymptotic to 2νa t(log t)^(2/3), where a = (3πm₀γ²/(2ν²))^(2/3) in the stated spectral convention. After separate rescalings, the two coordinates converge jointly in continuous path space to independent Brownian motions with variance rates 2νa and 2ν. The proof centers Fourier insertions to cancel the singularity at zero total frequency. Flat or zero-height initial data, quenched limits and general universality remain open.",
+  "keywords": [
+    "self-repelling Brownian polymer",
+    "true self-avoiding walk",
+    "stationary random environment",
+    "superdiffusion",
+    "Gaussian chaos",
+    "functional central limit theorem"
+  ],
+  "language": "eng"
+}
