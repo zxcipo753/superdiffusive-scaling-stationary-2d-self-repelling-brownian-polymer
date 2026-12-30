@@ -196,8 +196,11 @@ def parity():
             g = [x + y for x, y in zip(j, apply(A, u))]
             assert cost == sp(v, g) - sp(v, apply(A, odd)) + sp(v, apply(H, even))
             energy = sp(u, apply(H, u))
-            dual = sum(x * x / b for x, b in zip(g, base))
-            # Test both inequalities (5) without taking a square root.
+            # H is the full form and dominates diag(base) in these examples.
+            dual = sp(g, solve(H, g))
+            comparison = sum(x * x / b for x, b in zip(g, base))
+            assert 0 <= dual <= comparison
+            # Test both parity inequalities without taking a square root.
             # x <= (sqrt(energy) + sqrt(dual))^2 is equivalent to the test below.
             x = max(cost, sp(j, u) ** 2 / cost)
             excess = x - energy - dual
@@ -213,7 +216,9 @@ def parity():
             reverse = [s - t for s, t in zip(j, apply(A, u))]
             mirrored = [s + t for s, t in zip(j, apply(A, reflected))]
             assert [t * t for t in reverse] == [t * t for t in mirrored]
-            other_dual = sum(t * t / b for t, b in zip(reverse, base))
+            other_dual = sp(reverse, solve(H, reverse))
+            assert other_dual == sp(mirrored, solve(H, mirrored))
+            assert other_dual <= sum(t * t / b for t, b in zip(reverse, base))
             excess = x - energy - other_dual
             assert excess <= 0 or excess**2 <= 4 * energy * other_dual
             wrong += sp(j, u) != sp(v, apply(H, u)) - sp(v, apply(A, u))
@@ -231,17 +236,11 @@ def resonance():
     def factor(z, d):
         return dot(z, z) + (d - 1) * z[0] ** 2
 
-    def chi(s):
-        return max(F(0), min(F(1), s - 1))
-
     def trial(model, y, q, d, shift):
         z = pair_add(y, scale(shift, q))
         if model == "N":
-            if not z[0]:
-                return F()
-            # Even angular test expressed through the squared ratio.
-            cut = chi(z[0] ** 2 * d**8 / dot(z, z))
-            return q[0] * y[0] * cut / (z[0] * factor(z, d))
+            den = z[0] ** 2 + q[0] ** 2 / 4
+            return q[0] * y[0] * z[0] / (den * factor(z, d)) if den else F()
         return dot(q, z) / (d * dot(z, z) ** 2)
 
     tests = angular_zero = nonzero = unshifted = 0
@@ -278,15 +277,82 @@ def resonance():
     )
 
 
+def projection_checks():
+    # Orthogonal projection, degeneracies and the derivative of its
+    # coefficient-weighted numerator, all in a single real coordinate.
+    cases = 0
+    for a, s in product((F(i, 4) for i in range(-9, 10)),
+                        (F(i, 7) for i in range(-18, 19))):
+        y, p = s - a, -s - a
+        d = s*s + a*a
+        if not d:
+            assert y == p == 0
+            continue
+        x = (y*s/d, -p*s/d)
+        assert dot((p, y), x) == 0
+        assert dot((1-x[0], 1-x[1]), (y, -p)) == 0 and dot(x, x) <= 2
+        num = s*(s*s - a*a)
+        assert -p*x[0] == num/d
+        deriv = ((3*s*s-a*a)*d - 2*s*num) / d**2
+        assert deriv == 1 - 2*a*a*(a*a-s*s)/d**2
+        assert -1 <= deriv <= F(5, 4)
+        cases += 1
+    print("Projection and weighted derivative:", cases, "nondegenerate pairs")
+
+
+def square_detours():
+    # Direct edge 0-3 and detour 0-1-2-3.
+    cases = 0
+    for h in product(range(-2, 3), repeat=4):
+        d = abs(h[0] - h[3])
+        edges = [abs(h[j] - h[j+1]) for j in range(3)]
+        best = max(d, min(edges))
+        assert best == min(max(d, a) for a in edges)
+        for phi in product(range(-1, 2), repeat=4):
+            diff2 = (phi[0] - phi[3])**2
+            cost = sum(edges[j]*(phi[j] - phi[j+1])**2 for j in range(3))
+            assert best * diff2 <= 3 * (d * diff2 + cost)
+            cases += 1
+    print("Square detours:", cases, "height and test profiles")
+
+
+def time_pairings():
+    # Compare coefficients through T^12 in the two integrations by parts.
+    # L=-S+A in an odd/even basis. All products below use fractions.
+    checks = 0
+    for a, b, c in product((F(1), F(5, 2)), (F(1, 3), F(2)), (F(-3), F(1, 2))):
+        def L(x):
+            return (-a*x[0]+c*x[1], -c*x[0]-b*x[1])
+
+        def powers(x):
+            seq = [x]
+            for i in range(12):
+                seq.append(L(seq[-1]))
+            return seq
+
+        j, u = (F(1), F(0)), (F(2, 5), F(3, 7))
+        r = pair_add(j, L(u))
+        v, t = (u[0], -u[1]), (r[0], -r[1])
+        pj, pu, pr = map(powers, (j, u, r))
+        for k in range(1, 13):
+            # Multiply the coefficient by k! to avoid small fractions.
+            lhs = dot(j, pj[k-2]) if k >= 2 else F()
+            rhs = (dot(j, u)+dot(v, r)) if k == 1 else dot(t, pr[k-2])
+            rhs += dot(v, pu[k])-dot(t, pu[k-1])-dot(v, pr[k-1])
+            assert lhs == rhs
+            checks += 1
+    print("Time comparison:", checks, "Taylor coefficients")
+
+
 def transitions():
-    # Exact (11), with the local radial value d supplied as a parameter.
+    # The extension formula with the local radial value d supplied.
     # I and J divide out b(y), N divides out the common i.
     def chi(s):
         return min(F(1), max(F(), s - 1))
 
     k = F(5, 10**15)
     q = (k * F(3, 5), k * F(4, 5))
-    counts = [0, 0, 0]
+    counts = [0, 0]
     cases = joint = 0
     for d, rho, sigma, s in product(
         (F(5, 4), F(3, 2), F(2), F(3)),
@@ -303,24 +369,25 @@ def transitions():
         def eval_factor(x):
             a = pair_add(x, scale(F(1, 2), q))
             assert dot(a, a) == t * t and dot(x, x) > (60 * k) ** 2
-            cuts = (chi(t / (64 * k * d**12)), chi(R / t), chi(abs(a[0]) * d**4 / t))
+            cuts = (chi(t / (64 * k * d**12)), chi(R / t))
             L = cuts[0] * cuts[1]
             H = t * t + (d - 1) * a[0] ** 2
             I = L * dot(q, a) / (t * t * d * t * t)
-            N = L * q[0] * x[0] * cuts[2] / (a[0] * H) if cuts[2] else F()
+            den = a[0] ** 2 + q[0] ** 2 / 4
+            N = L * q[0] * x[0] * a[0] / (den * H) if den else F()
             return I, N, cuts
 
         I, N, cuts = eval_factor(y)
         J, M, rev = eval_factor(p)
         assert cuts == rev and I + J == 0 and p[0] * N + y[0] * M == 0
-        assert bool(N) == bool(prod(cuts))
+        assert bool(N) == bool(prod(cuts) * z[0] * y[0])
         for i, a in enumerate(cuts):
             counts[i] += 0 < a < 1 and bool(N)
         joint += all(0 < a < 1 for a in cuts) and bool(I * N)
         cases += 1
     assert joint > 0 and min(counts) > joint
     print(
-        "Exact radial / angular cutoffs:",
+        "Radial cutoffs with projected numerator:",
         cases,
         "shell inputs,",
         counts,
@@ -350,9 +417,9 @@ def angular():
         x, y = (1 - t * t) / (1 + t * t), 2 * t / (1 + t * t)
         assert (a * x + b * y) ** 2 + (-a * y + b * x) ** 2 == a * a + b * b
         cases += 1
-    # Remainder powers in (17), (20), (24), (29).
+    # Remainder powers in the shell and resonance integrals.
     for alpha in (F(1), F(1, 2)):
-        assert all(alpha - loss < -1 for loss in (4, 8, 12))
+        assert all(alpha - loss < -1 for loss in (6, 22))
         assert 1 / (1 + alpha) == (F(1, 2) if alpha == 1 else F(2, 3))
     print("Angular and exponent algebra:", cases, "rational cases")
 
@@ -452,8 +519,8 @@ def wick_products():
 
 def bracket_disks():
     # Every signed sublist is tested, including nonconsecutive survivors.
-    # Integer momenta are in units of epsilon. This checks the geometry in
-    # (39), not the asymptotic measure of a band.
+    # Integer momenta are in units of epsilon. This checks sublist geometry.
+    # The angular measure estimate in the manuscript is analytic.
     cases = inside = 0
     directions = ((0, 0), (3, 4), (-4, 3), (-3, -4), (4, -3))
     for ds in product(directions, repeat=5):
@@ -473,7 +540,7 @@ def bracket_disks():
                         assert 4 * (a * a + b * b) >= r * r and a * a + b * b <= 9 * r * r
                 cases += 1
     assert 0 < inside < cases
-    # Cauchy bound in (40) on a discrete symmetric measure. Keep both
+    # Cauchy bound for bracket contractions on a symmetric measure. Keep both
     # empty and nonempty survivor lists, and reverse contracted momenta.
     trials = failures = 0
     atoms = (-3, -1, 1, 3)
@@ -513,11 +580,18 @@ def scales():
     for n in range(1, 101):
         assert (n + 1) * 4 ** (n + 1) <= 4 * 8**n and n * 4 ** (n - 1) <= 8**n
         assert F(3, 2) ** n > 1
-    # Exponent arithmetic in (34), (37) and the energy error in (32).
-    beta = F(2, 3)
-    assert F(3, 2) / 2 < 1 and F(1, 4) - beta * F(3, 4) == -F(1, 4)
-    assert beta * (2 + F(1, 4)) == F(3, 2)
-    assert F(1, 2) + F(1, 4) < 1
+    # Powers in the squared path bound, then the normalized error.
+    for alpha, sigma in ((F(1), F(2)), (F(1, 2), F(1, 2))):
+        beta = 1 / (1 + alpha)
+        assert beta * ((1 + alpha) / 2 + alpha - sigma) < 1
+        assert beta * 2 * alpha <= 1
+        assert (beta * 2 * alpha == 1) == (alpha == 1)
+    for n, m in product(range(1, 18), repeat=2):
+        for ell in range(min(n, m) + 1):
+            c = comb(n, ell) * comb(m, ell)
+            lhs = F((c * factorial(ell))**2 * factorial(n + m - 2 * ell),
+                    factorial(n) * factorial(m))
+            assert lhs == c * comb(n + m - 2 * ell, n - ell) <= 4**(n+m)
     # Omit the common (3 pi m0/2)^2 from the cubes of both coefficients.
     # A change from noise parameter nu to 1 scales time by nu and the
     # coupling by 1/nu. Compare with the shell equation using transverse nu.
@@ -563,7 +637,7 @@ def lattice_of_modes():
         if not z:
             return F()
         cut = chi(abs(z) / (64 * d**12 * abs(prefix[-1]))) * chi(4 * big / abs(z))
-        return old * cut * q * y / (z * d * z * z)
+        return old * cut * q * y * z / ((z * z + F(q * q, 4)) * d * z * z)
 
     def raise_at(S, shift):
         B = C = F()
@@ -695,6 +769,9 @@ def stationary_checks():
     gaussian_operators()
     parity()
     resonance()
+    projection_checks()
+    square_detours()
+    time_pairings()
     transitions()
     angular()
     ordered()
@@ -3796,7 +3873,7 @@ def main():
     frontier_checks()
     print("Supplementary checks | numerical summaries")
     aggregate_checks()
-    print("PASS: all finite checks passed. The flat-start scaling problem remains open.")
+    print("PASS: all finite checks passed. No scaling limit is tested.")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "We prove annealed variance bounds at fixed coupling for three stationary two-dimensional models. For the isotropic self-repelling Brownian polymer and a lattice true self-avoiding walk with unbounded jump rates, each coordinate variance has order t√(log t) at every sufficiently large deterministic time. For the polymer forced along one axis, the forced variance is asymptotic to 2νa t(log t)^(2/3), where a = (3πm₀γ²/(2ν²))^(2/3) in the stated spectral convention. After separate rescalings, the two coordinates converge jointly in continuous path space to independent Brownian motions with variance rates 2νa and 2ν. The proof centers Fourier insertions to cancel the singularity at zero total frequency. Flat or zero-height initial data, quenched limits and general universality remain open.",
+  "description": "The revised source proves stationary variance bounds at deterministic times in two dimensions. In the isotropic self-repelling Brownian polymer and lattice true self-avoiding walks with Gaussian free-field differences, the variance is of order t√(log t) uniformly in direction. The jump rates include the positive part of the height difference with any nonnegative constant baseline, including zero. For the polymer forced along one axis the forced variance is 2νa t(log t)^(2/3) + O(t(log t)^(1/3)), with a = (3πm₀γ²/(2ν²))^(2/3). The two rescaled coordinates converge to independent Brownian motions. The joint conditional law of normalized integrated drift and driving noise converges in mean squared Wasserstein distance for any positive vanishing coupling in the isotropic model and any bounded positive coupling in the one-axis model. Along prescribed sequences satisfying a summability condition this convergence holds for almost every initial field. The accompanying PDF preserves the first release of December 28, 2026. The expanded results and proofs are in main.tex.",
   "keywords": [
     "self-repelling Brownian polymer",
     "true self-avoiding walk",

@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 type: software
 title: "Finite checks for stationary planar self-repulsion"
 message: "Please cite the accompanying preprint using the preferred citation below."
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-28"
 authors:
   - family-names: "Wu"
@@ -17,9 +17,10 @@ contact:
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
 abstract: >-
-  Standalone Python checks of Gaussian creation and contraction, resolvent
-  inequalities, cancellation at zero total frequency, and finite path identities
-  for stationary planar self-repulsion.
+  Standalone Python checks for stationary planar self-repulsion, including
+  Gaussian adjoints, resolvent bounds with the full dual norm, cancellation
+  by projection, lattice detours, time pairings and finite path identities.
+  The uniform estimates and limiting results are proved analytically.
 keywords:
   - self-repelling Brownian polymer
   - true self-avoiding walk
